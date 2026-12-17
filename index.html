@@ -320,6 +320,40 @@
         <span data-i18n="h_meth">Research &amp; Risk Methodology</span>
         <small data-i18n="sub_meth">Statistical discipline before parameter optimization</small>
       </h2>
+
+      <!-- Interactive Closed-Loop Research Architecture -->
+      <div class="panel" style="margin-bottom:14px;padding:18px 20px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <b style="font-size:14.5px;color:var(--text-strong)" data-i18n="loop_title">Closed-Loop Research &amp; Execution Architecture</b>
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted)" data-i18n="loop_hint">Click any stage to inspect hard invariants &amp; feedback loop</span>
+        </div>
+        <div id="loopNodes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
+          <button type="button" class="loop-node on" data-node="n1" style="text-align:left;background:var(--surface-2);border:1px solid var(--accent);border-radius:5px;padding:10px 12px;cursor:pointer;color:var(--text)">
+            <span style="display:block;font-family:var(--mono);font-size:10.5px;color:var(--accent);font-weight:700">01 · DATA</span>
+            <b style="font-size:13px;color:var(--text-strong)" data-i18n="ln1">Point-in-Time Feeds</b>
+          </button>
+          <button type="button" class="loop-node" data-node="n2" style="text-align:left;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:5px;padding:10px 12px;cursor:pointer;color:var(--text)">
+            <span style="display:block;font-family:var(--mono);font-size:10.5px;color:var(--accent);font-weight:700">02 · SYNTHESIS</span>
+            <b style="font-size:13px;color:var(--text-strong)" data-i18n="ln2">Causal DSL Specs</b>
+          </button>
+          <button type="button" class="loop-node" data-node="n3" style="text-align:left;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:5px;padding:10px 12px;cursor:pointer;color:var(--text)">
+            <span style="display:block;font-family:var(--mono);font-size:10.5px;color:var(--accent);font-weight:700">03 · VALIDATION</span>
+            <b style="font-size:13px;color:var(--text-strong)" data-i18n="ln3">13 Gates &amp; Costs</b>
+          </button>
+          <button type="button" class="loop-node" data-node="n4" style="text-align:left;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:5px;padding:10px 12px;cursor:pointer;color:var(--text)">
+            <span style="display:block;font-family:var(--mono);font-size:10.5px;color:var(--pos);font-weight:700">04 · NULL &amp; OOS</span>
+            <b style="font-size:13px;color:var(--text-strong)" data-i18n="ln4">Random Control &amp; Lock</b>
+          </button>
+          <button type="button" class="loop-node" data-node="n5" style="text-align:left;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:5px;padding:10px 12px;cursor:pointer;color:var(--text)">
+            <span style="display:block;font-family:var(--mono);font-size:10.5px;color:var(--pos);font-weight:700">05 · FEEDBACK</span>
+            <b style="font-size:13px;color:var(--text-strong)" data-i18n="ln5">Forward &amp; Attribution</b>
+          </button>
+        </div>
+        <div id="loopDetail" style="margin-top:10px;padding:11px 14px;border-radius:5px;background:var(--bg);border:1px solid var(--border);border-left:3px solid var(--accent);font-size:13px;color:var(--text);">
+          Broker M1 &amp; tick feeds ingested read-only with measured spreads and swaps. Strictly point-in-time: confirmation years remain unreadable during research.
+        </div>
+      </div>
+
       <div class="grid-2">
         <div class="panel">
           <h3 data-i18n="r1_t">Zero Look-Ahead &amp; Causal Integrity</h3>
@@ -483,6 +517,9 @@
     tv_legend: '▲ 开仓入场  ● 止盈 / 止损平仓  — 扣成本净值曲线 vs 零假设基准',
     tv_disc: '仅作交易执行动画演示 · 不包含任何私有策略规则',
     h_meth: '研究与风控方法论', sub_meth: '先立检验尺度，再谈参数优化',
+    loop_title: '研究与执行闭环架构（Closed-Loop Architecture）',
+    loop_hint: '点击任意环节查看硬约束与反馈链路',
+    ln1: '时点行情与实测点差', ln2: '因果特征与声明式 DSL', ln3: '五档成本与十三闸门', ln4: '零假设对照与 OOS 锁', ln5: '前向实单与归因回流',
     r1_t: '零前视泄漏与因果一致性',
     r1_p: '所有信号严格基于已收盘 K 线并在下一根开盘成交；特征与指标入库前均须通过未来 K 线扰动测试及跨库对齐校验（Python / TA-Lib / MQL5）。',
     r2_t: '保守的真实交易成本建模',
@@ -799,6 +836,37 @@
     document.getElementById('tvToggle').textContent = lang === 'zh' ? ZH.tv_pause : 'Pause';
   });
 
+  const LOOP_INFO = {
+    en: {
+      n1: '01 · Broker M1 & tick feeds ingested read-only with measured spreads and swaps. Strictly point-in-time: confirmation years remain unreadable during research.',
+      n2: '02 · Signals built strictly on closed bars and parsed from declarative JSON/DSL specs—zero raw LLM-generated code execution. Hypothesis priors update only from verified ledger feedback.',
+      n3: '03 · Every candidate is evaluated trade-by-trade in R across 5 real cost stress tiers (T0–T3) and 13 pass/fail gates (S0–S10). Failed strategies stay permanently logged.',
+      n4: '04 · Selected cohorts are benchmarked against random-entry stand-ins to reject luck, then evaluated once against a SHA-256 hash-locked out-of-sample confirmation year.',
+      n5: '05 · Live H1 demo forward runners execute trades alongside shadow benchmarks. Weekly trade-by-trade attribution isolates entry edge, exit decay, and execution slippage—feeding diagnostics back into Stage 02.'
+    },
+    zh: {
+      n1: '01 · 只读采集券商 M1 与 Tick 行情及实测点差、隔夜利息；严格遵循时点隔离，研究与挑选阶段永远读不到样本外确认年数据。',
+      n2: '02 · 所有信号严格基于已收盘 K 线，由声明式 JSON/DSL 解析执行（杜绝直接运行模型裸代码）；仅依据已归档的复盘反馈迭代先验假设空间。',
+      n3: '03 · 每个候选策略按笔以 R 为单位接受五档成本压力测试（T0–T3）与 13 道硬性闸门（S0–S10）检验；淘汰策略永久记入只增账本，绝不为好看放宽门槛。',
+      n4: '04 · 入选策略组必须先与「随机进场替身」同规则对比以剔除运气成分，再在 SHA-256 哈希记账锁定的样本外确认年进行终身仅一次验证。',
+      n5: '05 · 4 条 MT5 模拟前向线按 H1 收盘执行实单并与影子运行器实时对照；每周逐笔归因拆解进场优势、出场回撤与执行滑点，把结构性反馈回流至第 02 步。'
+    }
+  };
+  let curLoop = 'n1';
+  function renderLoop() {
+    const el = document.getElementById('loopDetail');
+    if (el) el.textContent = (LOOP_INFO[lang] || LOOP_INFO.en)[curLoop];
+  }
+  document.querySelectorAll('.loop-node').forEach(btn => {
+    btn.addEventListener('click', () => {
+      curLoop = btn.dataset.node;
+      document.querySelectorAll('.loop-node').forEach(x => {
+        x.style.borderColor = (x === btn) ? 'var(--accent)' : 'var(--border-strong)';
+      });
+      renderLoop();
+    });
+  });
+
   function setTheme(t) {
     theme = t;
     document.documentElement.setAttribute('data-theme', t);
@@ -818,6 +886,7 @@
       if (k !== 'btn_theme' && dict[k]) el.textContent = dict[k];
     });
     if (paused) document.getElementById('tvToggle').textContent = l === 'zh' ? ZH.tv_resume : 'Resume';
+    renderLoop();
     setTheme(theme);
   }
 
