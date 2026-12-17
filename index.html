@@ -16,6 +16,7 @@
       --accent: #2962ff;
       --accent-soft: rgba(41, 98, 255, 0.14);
       --pos: #089981;
+      --neg: #f23645;
       --text: #d1d4dc;
       --text-strong: #f0f3fa;
       --muted: #868993;
@@ -31,6 +32,7 @@
       --accent: #1d4ed8;
       --accent-soft: rgba(29, 78, 216, 0.08);
       --pos: #059669;
+      --neg: #dc2626;
       --text: #334155;
       --text-strong: #0f172a;
       --muted: #64748b;
@@ -56,7 +58,7 @@
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1040px; margin: 0 auto; padding: 11px 24px;
+      max-width: 1060px; margin: 0 auto; padding: 11px 24px;
       display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
     }
     .brand {
@@ -85,11 +87,11 @@
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
     /* Document Container */
-    .page { max-width: 1040px; margin: 0 auto; padding: 34px 24px 72px; }
+    .page { max-width: 1060px; margin: 0 auto; padding: 30px 24px 72px; }
 
-    /* Header / Tear-sheet Intro */
+    /* Header */
     .header {
-      padding-bottom: 24px;
+      padding-bottom: 22px;
       border-bottom: 1px solid var(--border);
       display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr); gap: 28px; align-items: start;
     }
@@ -101,9 +103,7 @@
       margin: 0 0 8px; font-size: clamp(26px, 3.2vw, 34px); font-weight: 700;
       color: var(--text-strong); line-height: 1.2; letter-spacing: -0.02em;
     }
-    .subtitle {
-      font-size: 16px; color: var(--text-strong); font-weight: 500; margin: 0 0 12px;
-    }
+    .subtitle { font-size: 16px; color: var(--text-strong); font-weight: 500; margin: 0 0 12px; }
     .summary { margin: 0; color: var(--text); font-size: 14.5px; line-height: 1.7; max-width: 680px; }
 
     .meta-box {
@@ -120,21 +120,56 @@
     .meta-row b, .meta-row a { color: var(--text-strong); font-family: var(--mono); font-size: 12px; font-weight: 600; }
     .meta-row a { color: var(--accent); }
 
-    /* Tear-sheet Metrics Strip */
+    /* Metrics Strip */
     .metrics {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
       background: var(--border); border: 1px solid var(--border); border-radius: 6px;
-      overflow: hidden; margin-top: 22px;
+      overflow: hidden; margin-top: 20px;
     }
-    .metric { background: var(--surface); padding: 15px 18px; }
+    .metric { background: var(--surface); padding: 14px 18px; }
     .metric b {
       display: block; font-family: var(--mono); font-size: 22px; font-weight: 700;
       color: var(--text-strong); font-variant-numeric: tabular-nums;
     }
     .metric span { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); line-height: 1.4; }
 
+    /* Animated TradingView Execution & Profit Panel */
+    .tv-panel {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .tv-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 9px 15px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: 12px;
+    }
+    .tv-head-l { display: flex; align-items: center; gap: 10px; color: var(--text-strong); font-weight: 600; }
+    .tv-pill {
+      font-size: 10.5px; padding: 1px 7px; border-radius: 4px;
+      background: rgba(8, 153, 129, 0.14); color: var(--pos); border: 1px solid rgba(8, 153, 129, 0.35);
+    }
+    .tv-head-r { display: flex; align-items: center; gap: 14px; font-size: 11.5px; color: var(--muted); }
+    .tv-pnl { font-weight: 700; color: var(--pos); font-variant-numeric: tabular-nums; }
+    .tv-canvas-box { position: relative; height: 290px; background: var(--bg); }
+    #tvCanvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+    .tv-hud {
+      position: absolute; left: 14px; top: 10px; pointer-events: none;
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      background: rgba(19, 23, 34, 0.80); padding: 4px 9px; border-radius: 4px; border: 1px solid var(--border);
+    }
+    html[data-theme="light"] .tv-hud { background: rgba(255, 255, 255, 0.88); }
+    .tv-hud b { color: var(--text-strong); margin-right: 6px; }
+    .tv-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 7px 15px; border-top: 1px solid var(--border);
+      font-size: 11.5px; color: var(--muted); font-family: var(--mono);
+    }
+
     /* Sections */
-    section { margin-top: 34px; scroll-margin-top: 68px; }
+    section { margin-top: 32px; scroll-margin-top: 68px; }
     .sec-title {
       font-size: 13px; font-family: var(--mono); font-weight: 700; letter-spacing: .08em;
       text-transform: uppercase; color: var(--muted);
@@ -143,7 +178,6 @@
     }
     .sec-title small { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 12.5px; }
 
-    /* 2x2 Grid */
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .panel {
       background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px;
@@ -151,7 +185,6 @@
     .panel h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--text-strong); }
     .panel p { margin: 0; font-size: 13.5px; color: var(--text); line-height: 1.65; }
 
-    /* Portfolio Table (Institutional Style) */
     .table-wrap {
       background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow-x: auto;
     }
@@ -174,20 +207,14 @@
     .badge.prod { border-color: rgba(41, 98, 255, 0.45); color: var(--accent); background: var(--accent-soft); }
     .stack-cell { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
 
-    /* Experience / Timeline List */
     .exp-list { display: grid; gap: 14px; }
-    .exp-item {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px;
-    }
-    .exp-head {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px;
-    }
+    .exp-item { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
+    .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
     .exp-head b { font-size: 15px; color: var(--text-strong); }
     .exp-head span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
     .exp-item ul { margin: 6px 0 0; padding-left: 18px; color: var(--text); font-size: 13.5px; }
     .exp-item li { margin-bottom: 4px; }
 
-    /* Skills Table */
     .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 15px 17px; }
     .skill-card h4 { margin: 0 0 8px; font-size: 13px; font-family: var(--mono); color: var(--text-strong); text-transform: uppercase; letter-spacing: .04em; }
@@ -202,9 +229,10 @@
     @media (max-width: 820px) {
       .header, .grid-2, .skills-grid { grid-template-columns: 1fr; }
       .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tv-canvas-box { height: 240px; }
     }
     @media print {
-      .topbar { display: none !important; }
+      .topbar, .tv-panel { display: none !important; }
       :root, html[data-theme="dark"] {
         --bg: #ffffff; --surface: #ffffff; --surface-2: #f8fafc;
         --border: #cbd5e1; --border-strong: #94a3b8;
@@ -262,6 +290,29 @@
       <div class="metric"><b>114.7M</b><span data-i18n="k2">Real XAUUSD ticks reconciled at 0.00 P&amp;L discrepancy</span></div>
       <div class="metric"><b>278</b><span data-i18n="k3">MQL5 Expert Advisors catalogued &amp; audited under 16 rules</span></div>
       <div class="metric"><b>4 Lines</b><span data-i18n="k4">Live MT5 demo forward runners with hourly H1 execution &amp; attribution</span></div>
+    </div>
+
+    <!-- Animated TradingView Candle + Profit Flow Panel -->
+    <div class="tv-panel">
+      <div class="tv-head">
+        <div class="tv-head-l">
+          <span>XAUUSD · H1</span>
+          <span class="tv-pill" data-i18n="tv_badge">EXECUTION &amp; R-PROFIT SIMULATION</span>
+        </div>
+        <div class="tv-head-r">
+          <span class="tv-pnl" id="tvLiveR">Net +0.0R</span>
+          <button id="tvToggle" class="btn-outline" type="button" data-i18n="tv_pause">Pause</button>
+          <button id="tvReplay" class="btn-outline" type="button" data-i18n="tv_replay">Replay</button>
+        </div>
+      </div>
+      <div class="tv-canvas-box">
+        <canvas id="tvCanvas"></canvas>
+        <div class="tv-hud" id="tvHud">OHLC · Execution Simulation</div>
+      </div>
+      <div class="tv-foot">
+        <span data-i18n="tv_legend">▲ Entry  ● Take-Profit / Stop  — Post-Cost Equity Curve vs Null Baseline</span>
+        <span data-i18n="tv_disc">Illustrative execution animation only · Proprietary signals remain private</span>
+      </div>
     </div>
 
     <section id="methodology">
@@ -414,6 +465,7 @@
 
 <script>
 (function () {
+  // ---------------- Bilingual & Theme State ----------------
   const ZH = {
     nav_meth: '研究与风控方法', nav_sys: '核心系统', nav_exp: '研发履历', nav_sk: '技术栈',
     btn_pdf: '导出 PDF',
@@ -426,6 +478,10 @@
     k2: '真实 XAUUSD Tick 级回测核对，账目盈亏误差 0.00',
     k3: '纳入统一档案库并按 16 条规则审计的 MQL5 EA',
     k4: '接入实盘模拟户、每小时按 H1 收盘执行与归因的前向线',
+    tv_badge: 'K 线交易执行 & R 收益曲线动画演示',
+    tv_pause: '暂停', tv_resume: '继续', tv_replay: '重播',
+    tv_legend: '▲ 开仓入场  ● 止盈 / 止损平仓  — 扣成本净值曲线 vs 零假设基准',
+    tv_disc: '仅作交易执行动画演示 · 不包含任何私有策略规则',
     h_meth: '研究与风控方法论', sub_meth: '先立检验尺度，再谈参数优化',
     r1_t: '零前视泄漏与因果一致性',
     r1_p: '所有信号严格基于已收盘 K 线并在下一根开盘成交；特征与指标入库前均须通过未来 K 线扰动测试及跨库对齐校验（Python / TA-Lib / MQL5）。',
@@ -465,6 +521,283 @@
 
   let lang = 'en';
   let theme = 'dark';
+  let paused = false;
+
+  // ---------------- TradingView-Style Animated Candle + Equity Engine ----------------
+  const canvas = document.getElementById('tvCanvas');
+  const ctx = canvas.getContext('2d');
+  const tvHud = document.getElementById('tvHud');
+  const tvLiveR = document.getElementById('tvLiveR');
+
+  // Pre-generated realistic OHLC bars (54 bars) + scripted trade executions
+  const TOTAL = 54;
+  const bars = [];
+  const trades = [
+    { entry: 6, exit: 12, side: 1, r: +1.8 },
+    { entry: 15, exit: 19, side: -1, r: -1.0 },
+    { entry: 22, exit: 30, side: 1, r: +2.4 },
+    { entry: 33, exit: 40, side: 1, r: +1.5 },
+    { entry: 43, exit: 51, side: 1, r: +2.1 }
+  ];
+  let p = 2638.0, s = 1337;
+  const rand = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+  for (let i = 0; i < TOTAL; i++) {
+    let bias = 0.25;
+    if (i >= 6 && i <= 12) bias = 2.4;
+    else if (i >= 15 && i <= 19) bias = 1.1; // triggers SL on short
+    else if (i >= 22 && i <= 30) bias = 2.8;
+    else if (i >= 33 && i <= 40) bias = 1.8;
+    else if (i >= 43 && i <= 51) bias = 2.5;
+    else if (i === 13 || i === 20 || i === 31 || i === 41) bias = -2.6;
+    const o = p;
+    const c = +(o + (rand() - 0.45) * 9 + bias).toFixed(2);
+    const h = +(Math.max(o, c) + rand() * 4.5 + 1.1).toFixed(2);
+    const l = +(Math.min(o, c) - rand() * 4.5 - 1.1).toFixed(2);
+    bars.push({ i, o: +o.toFixed(2), h, l, c });
+    p = c;
+  }
+
+  // Cumulative equity array per bar
+  const eq = new Array(TOTAL).fill(0);
+  const nullEq = new Array(TOTAL).fill(0);
+  let curR = 0, curN = 0;
+  for (let i = 0; i < TOTAL; i++) {
+    for (const tr of trades) if (tr.exit === i) curR += tr.r;
+    curN += (rand() - 0.52) * 0.32;
+    eq[i] = +curR.toFixed(2);
+    nullEq[i] = +curN.toFixed(2);
+  }
+
+  let progress = 1.0; // animated bar index [0 .. TOTAL + 8]
+  let hoverBar = -1;
+  let lastTs = performance.now();
+
+  function getColors() {
+    const light = theme === 'light';
+    return {
+      grid: light ? 'rgba(203, 213, 225, 0.55)' : 'rgba(42, 46, 57, 0.72)',
+      axis: light ? '#64748b' : '#787b86',
+      bull: light ? '#059669' : '#089981',
+      bear: light ? '#dc2626' : '#f23645',
+      accent: light ? '#1d4ed8' : '#2962ff',
+      text: light ? '#0f172a' : '#f0f3fa',
+      bgTag: light ? '#e2e8f0' : '#2a2e39',
+      nullLine: light ? '#94a3b8' : '#64748b'
+    };
+  }
+
+  function drawChart() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const w = Math.max(320, rect.width);
+    const h = Math.max(220, rect.height);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const C = getColors();
+    const padL = 14, padR = 58, padT = 32, padB = 18;
+    const splitY = Math.floor(h * 0.68);
+    const candleH = splitY - padT - 10;
+    const eqTop = splitY + 14;
+    const eqH = h - eqTop - padB;
+    const cw = w - padL - padR;
+
+    // Grid & pane divider
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    for (let x = padL + 80; x < w - padR; x += 95) { ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, h - padB); ctx.stroke(); }
+    for (let y = padT + 38; y < splitY; y += 44) { ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(padL, splitY); ctx.lineTo(w - padR, splitY); ctx.stroke();
+
+    const visibleF = Math.min(TOTAL, Math.max(2, progress));
+    const fullCount = Math.floor(visibleF);
+    const frac = visibleF - fullCount;
+
+    const minP = Math.min(...bars.map(b => b.l)) - 4;
+    const maxP = Math.max(...bars.map(b => b.h)) + 6;
+    const yPrice = (v) => padT + ((maxP - v) / (maxP - minP)) * candleH;
+    const step = cw / TOTAL;
+    const bw = Math.max(3, step * 0.58);
+
+    // Price ticks on right axis
+    ctx.fillStyle = C.axis; ctx.font = '10.5px monospace'; ctx.textAlign = 'left';
+    for (let k = 0; k <= 3; k++) {
+      const pv = minP + ((maxP - minP) * k) / 3;
+      ctx.fillText(pv.toFixed(0), w - padR + 7, yPrice(pv) + 3);
+    }
+
+    // Draw candles up to visibleF
+    for (let i = 0; i < Math.min(TOTAL, fullCount + 1); i++) {
+      const b = bars[i];
+      const isLive = (i === fullCount && fullCount < TOTAL);
+      const cVal = isLive ? b.o + (b.c - b.o) * frac : b.c;
+      const hVal = isLive ? Math.max(b.o, cVal) + (b.h - Math.max(b.o, b.c)) * frac : b.h;
+      const lVal = isLive ? Math.min(b.o, cVal) - (Math.min(b.o, b.c) - b.l) * frac : b.l;
+      const cx = padL + (i + 0.5) * step;
+      const bull = cVal >= b.o;
+      const col = bull ? C.bull : C.bear;
+
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.25;
+      ctx.beginPath(); ctx.moveTo(cx, yPrice(hVal)); ctx.lineTo(cx, yPrice(lVal)); ctx.stroke();
+      const top = yPrice(Math.max(b.o, cVal)), bot = yPrice(Math.min(b.o, cVal));
+      ctx.fillRect(cx - bw / 2, top, bw, Math.max(1.5, bot - top));
+    }
+
+    // Active price line + pulsing tag
+    const tipIdx = Math.min(TOTAL - 1, fullCount);
+    const tipB = bars[tipIdx];
+    const tipPrice = (fullCount < TOTAL) ? (tipB.o + (tipB.c - tipB.o) * frac) : tipB.c;
+    const tipY = yPrice(tipPrice);
+    ctx.strokeStyle = tipPrice >= tipB.o ? C.bull : C.bear;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(padL, tipY); ctx.lineTo(w - padR, tipY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = tipPrice >= tipB.o ? C.bull : C.bear;
+    ctx.fillRect(w - padR + 2, tipY - 9, padR - 4, 18);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 10px monospace';
+    ctx.fillText(tipPrice.toFixed(1), w - padR + 6, tipY + 3.5);
+
+    // Trade execution arcs, dashed trade links, and +R badges
+    let shownR = 0;
+    for (const tr of trades) {
+      if (visibleF >= tr.entry + 0.4) {
+        const ex = padL + (tr.entry + 0.5) * step;
+        const ey = yPrice(bars[tr.entry].c);
+        // Entry arrow
+        ctx.fillStyle = C.accent;
+        ctx.beginPath();
+        if (tr.side > 0) {
+          ctx.moveTo(ex, ey + 10); ctx.lineTo(ex - 4.5, ey + 18); ctx.lineTo(ex + 4.5, ey + 18);
+        } else {
+          ctx.moveTo(ex, ey - 10); ctx.lineTo(ex - 4.5, ey - 18); ctx.lineTo(ex + 4.5, ey - 18);
+        }
+        ctx.fill();
+
+        const endIdx = Math.min(tr.exit, fullCount);
+        const xx = padL + (endIdx + 0.5) * step;
+        const xy = yPrice(bars[endIdx].c);
+        ctx.strokeStyle = tr.r > 0 ? C.bull : C.bear;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([2, 3]);
+        ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(xx, xy); ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (visibleF >= tr.exit + 0.3) {
+          shownR += tr.r;
+          const label = (tr.r > 0 ? '+' : '') + tr.r.toFixed(1) + 'R';
+          const bx = Math.min(w - padR - 44, xx - 20);
+          const by = tr.r > 0 ? yPrice(bars[tr.exit].h) - 22 : yPrice(bars[tr.exit].l) + 6;
+          ctx.fillStyle = tr.r > 0 ? C.bull : C.bear;
+          ctx.fillRect(bx, by, 40, 15);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 9.5px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(label, bx + 20, by + 11);
+          ctx.textAlign = 'left';
+        }
+      }
+    }
+
+    // Lower Sub-pane: Synchronized Equity Curve vs Null Baseline
+    const maxR = Math.max(7, ...eq) + 0.6;
+    const minR = Math.min(-1.5, ...nullEq) - 0.4;
+    const yEq = (v) => eqTop + ((maxR - v) / (maxR - minR)) * eqH;
+
+    // 0R baseline
+    ctx.strokeStyle = C.grid; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(padL, yEq(0)); ctx.lineTo(w - padR, yEq(0)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = C.axis; ctx.font = '10px monospace';
+    ctx.fillText('+6R', w - padR + 7, yEq(6) + 3);
+    ctx.fillText('0R', w - padR + 7, yEq(0) + 3);
+
+    const drawCount = Math.min(TOTAL, fullCount + 1);
+    if (drawCount > 1) {
+      // Null baseline
+      ctx.strokeStyle = C.nullLine; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let i = 0; i < drawCount; i++) {
+        const x = padL + (i + 0.5) * step;
+        i === 0 ? ctx.moveTo(x, yEq(nullEq[i])) : ctx.lineTo(x, yEq(nullEq[i]));
+      }
+      ctx.stroke();
+
+      // Equity fill
+      const grad = ctx.createLinearGradient(0, eqTop, 0, eqTop + eqH);
+      grad.addColorStop(0, 'rgba(8, 153, 129, 0.28)');
+      grad.addColorStop(1, 'rgba(8, 153, 129, 0.0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      for (let i = 0; i < drawCount; i++) {
+        const x = padL + (i + 0.5) * step;
+        i === 0 ? ctx.moveTo(x, yEq(eq[i])) : ctx.lineTo(x, yEq(eq[i]));
+      }
+      ctx.lineTo(padL + (drawCount - 0.5) * step, yEq(0));
+      ctx.lineTo(padL + 0.5 * step, yEq(0));
+      ctx.closePath(); ctx.fill();
+
+      // Equity stroke
+      ctx.strokeStyle = C.bull; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let i = 0; i < drawCount; i++) {
+        const x = padL + (i + 0.5) * step;
+        i === 0 ? ctx.moveTo(x, yEq(eq[i])) : ctx.lineTo(x, yEq(eq[i]));
+      }
+      ctx.stroke();
+
+      // Live glowing endpoint
+      const ex = padL + (drawCount - 0.5) * step;
+      const ey = yEq(eq[drawCount - 1]);
+      ctx.fillStyle = C.bull; ctx.beginPath(); ctx.arc(ex, ey, 3.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Hover crosshair
+    if (hoverBar >= 0 && hoverBar < drawCount) {
+      const b = bars[hoverBar];
+      const cx = padL + (hoverBar + 0.5) * step;
+      ctx.strokeStyle = C.axis; ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, h - padB); ctx.stroke();
+      ctx.setLineDash([]);
+      tvHud.innerHTML = `<b>BAR ${b.i + 1}</b> O ${b.o} · H ${b.h} · L ${b.l} · C ${b.c} · EQ ${(eq[hoverBar] >= 0 ? '+' : '') + eq[hoverBar].toFixed(1)}R`;
+    } else {
+      tvHud.innerHTML = lang === 'zh'
+        ? `<b>XAUUSD H1</b> 价格 ${tipPrice.toFixed(2)} · 鼠标移入 K 线查看 OHLC`
+        : `<b>XAUUSD H1</b> ${tipPrice.toFixed(2)} · Hover bars to inspect OHLC`;
+    }
+
+    tvLiveR.textContent = (lang === 'zh' ? '累计 ' : 'Net ') + (shownR >= 0 ? '+' : '') + shownR.toFixed(1) + 'R';
+    tvLiveR.style.color = shownR >= 0 ? 'var(--pos)' : 'var(--neg)';
+  }
+
+  function loop(ts) {
+    const dt = Math.min(0.08, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (!paused) {
+      progress += dt * 5.8; // ~9.5 sec per full 54-bar cycle + brief pause at end
+      if (progress > TOTAL + 16) progress = 1.0;
+    }
+    drawChart();
+    requestAnimationFrame(loop);
+  }
+
+  canvas.addEventListener('mousemove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    const x = e.clientX - r.left - 14;
+    const cw = r.width - 72;
+    hoverBar = Math.max(0, Math.min(TOTAL - 1, Math.floor((x / cw) * TOTAL)));
+  });
+  canvas.addEventListener('mouseleave', () => { hoverBar = -1; });
+
+  document.getElementById('tvToggle').addEventListener('click', () => {
+    paused = !paused;
+    document.getElementById('tvToggle').textContent = lang === 'zh'
+      ? (paused ? ZH.tv_resume : ZH.tv_pause)
+      : (paused ? 'Resume' : 'Pause');
+  });
+  document.getElementById('tvReplay').addEventListener('click', () => {
+    progress = 1.0;
+    paused = false;
+    document.getElementById('tvToggle').textContent = lang === 'zh' ? ZH.tv_pause : 'Pause';
+  });
 
   function setTheme(t) {
     theme = t;
@@ -484,6 +817,7 @@
       const k = el.dataset.i18n;
       if (k !== 'btn_theme' && dict[k]) el.textContent = dict[k];
     });
+    if (paused) document.getElementById('tvToggle').textContent = l === 'zh' ? ZH.tv_resume : 'Resume';
     setTheme(theme);
   }
 
@@ -491,10 +825,14 @@
   document.getElementById('btnZh').addEventListener('click', () => setLang('zh'));
   document.getElementById('btnTheme').addEventListener('click', () => setTheme(theme === 'dark' ? 'light' : 'dark'));
 
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { progress = TOTAL; paused = true; }
+
   const savedTheme = (() => { try { return localStorage.getItem('dm.tv.theme'); } catch (e) { return null; } })();
   const savedLang = (() => { try { return localStorage.getItem('dm.tv.lang'); } catch (e) { return null; } })();
   theme = savedTheme || 'dark';
   setLang(savedLang || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en'));
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
