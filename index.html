@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DM (Septoff21) — Independent Quant Systems & AI-Native Architect</title>
+  <meta name="description" content="Personal architecture, anti-overfitting quant research, MT5 strategy factory, and autonomous AI agent operating systems built by DM (Septoff21)." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300f5d4'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M7 22l6-7 5 4 7-9' stroke='%2304070d' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #03060c;
+      --panel: rgba(9, 15, 27, 0.78);
+      --panel-strong: rgba(12, 20, 36, 0.92);
+      --cyan: #00f5d4;
+      --sky: #38bdf8;
+      --violet: #a855f7;
+      --emerald: #10ffb0;
+      --amber: #fbbf24;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --line: rgba(0, 245, 212, 0.18);
+      --line-soft: rgba(148, 163, 184, 0.14);
+      --mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      min-height: 100vh;
+      background:
+        radial-gradient(1000px 520px at 10% -5%, rgba(0, 245, 212, 0.16), transparent 62%),
+        radial-gradient(900px 480px at 92% 6%, rgba(168, 85, 247, 0.15), transparent 60%),
+        radial-gradient(700px 420px at 50% 60%, rgba(56, 189, 248, 0.06), transparent 65%),
+        linear-gradient(rgba(0, 245, 212, 0.03) 1px, transparent 1px) 0 0 / 100% 42px,
+        linear-gradient(90deg, rgba(0, 245, 212, 0.03) 1px, transparent 1px) 0 0 / 42px 100%;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px 72px; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 13px 18px;
+      background: rgba(3, 6, 12, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .logo {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #03060c; font-weight: 900; font-family: var(--mono); font-size: 13px;
+      display: grid; place-items: center;
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.45);
+    }
+    .brand-txt b { display: block; font-size: 15px; letter-spacing: .04em; }
+    .brand-txt small { display: block; font-size: 11px; color: var(--muted); font-family: var(--mono); }
+    .nav-links { display: flex; align-items: center; gap: 18px; margin-left: auto; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; transition: color .15s; }
+    .nav-links a:hover { color: var(--cyan); }
+    .pill-btn {
+      border: 1px solid var(--line); background: rgba(0, 245, 212, 0.08);
+      color: var(--cyan); padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--mono);
+      transition: all .15s;
+    }
+    .pill-btn:hover { background: rgba(0, 245, 212, 0.18); box-shadow: 0 0 14px rgba(0, 245, 212, 0.25); }
+    .pill-btn.sec { border-color: rgba(168, 85, 247, 0.4); background: rgba(168, 85, 247, 0.1); color: #e9d5ff; }
+    .pill-btn.sec:hover { background: rgba(168, 85, 247, 0.22); }
+
+    /* Hero */
+    .hero { padding: 48px 0 30px; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(290px, 1fr); gap: 28px; align-items: center; }
+    .status-line {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 12px; border-radius: 999px;
+      border: 1px solid rgba(16, 255, 176, 0.35); background: rgba(16, 255, 176, 0.07);
+      color: #a7f3d0; font-size: 12px; font-family: var(--mono); margin-bottom: 16px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald); animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.85); } }
+    h1 {
+      margin: 0 0 14px; font-size: clamp(30px, 4.4vw, 48px); line-height: 1.12;
+      font-weight: 800; letter-spacing: -0.025em;
+    }
+    h1 .grad {
+      background: linear-gradient(90deg, var(--cyan), var(--sky) 50%, var(--violet));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 20px rgba(0, 245, 212, 0.22));
+    }
+    .hero-sub { color: var(--muted); font-size: 15.5px; max-width: 660px; margin: 0 0 20px; }
+    .quote-box {
+      border-left: 3px solid var(--violet);
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.12), rgba(9, 15, 27, 0.4));
+      padding: 10px 14px; border-radius: 0 10px 10px 0;
+      color: #e9d5ff; font-size: 13.5px; margin-bottom: 22px; max-width: 660px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 13.5px;
+      text-decoration: none; border: 1px solid var(--line); color: #cbd5e1;
+      background: var(--panel); transition: all .18s;
+    }
+    .btn:hover { border-color: var(--cyan); color: #fff; box-shadow: 0 0 18px rgba(0, 245, 212, 0.22); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #06b6d4); color: #03060c; border-color: transparent;
+      box-shadow: 0 0 22px rgba(0, 245, 212, 0.3);
+    }
+    .btn-primary:hover { color: #03060c; box-shadow: 0 0 30px rgba(0, 245, 212, 0.5); transform: translateY(-1px); }
+
+    /* Terminal Card */
+    .term {
+      background: var(--panel-strong);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 245, 212, 0.12), 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .term-head {
+      display: flex; align-items: center; gap: 7px; padding: 10px 14px;
+      background: rgba(15, 23, 42, 0.9); border-bottom: 1px solid var(--line-soft);
+      font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    }
+    .term-head i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .term-head i:nth-child(1) { background: #ff5f56; }
+    .term-head i:nth-child(2) { background: #ffbd2e; }
+    .term-head i:nth-child(3) { background: #27c93f; }
+    .term-head span { margin-left: auto; color: var(--cyan); }
+    .term-body { padding: 16px 18px; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: #cbd5e1; }
+    .term-body .k { color: var(--cyan); }
+    .term-body .v { color: #f8fafc; }
+    .term-body .p { color: #c084fc; }
+    .term-body .g { color: var(--emerald); }
+    .term-body .dim { color: var(--dim); }
+
+    /* KPI Strip */
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin: 14px 0 38px; }
+    .kpi {
+      background: var(--panel); backdrop-filter: blur(10px);
+      border: 1px solid var(--line-soft); border-top: 2px solid var(--cyan);
+      border-radius: 12px; padding: 16px 18px;
+      transition: transform .18s, border-color .18s, box-shadow .18s;
+    }
+    .kpi:nth-child(2) { border-top-color: var(--violet); }
+    .kpi:nth-child(3) { border-top-color: var(--emerald); }
+    .kpi:nth-child(4) { border-top-color: var(--sky); }
+    .kpi:hover { transform: translateY(-2px); border-color: var(--line); box-shadow: 0 0 24px rgba(0, 245, 212, 0.14); }
+    .kpi b { display: block; font: 700 28px/1.1 var(--mono); color: #f8fafc; }
+    .kpi span { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; }
+
+    /* Sections */
+    section { margin-top: 44px; scroll-margin-top: 86px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--cyan); font-family: var(--mono); font-size: 11.5px;
+      letter-spacing: .16em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px;
+    }
+    .eyebrow::before { content: ""; width: 18px; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+    h2 { margin: 0 0 14px; font-size: 24px; font-weight: 700; letter-spacing: -0.015em; }
+    .sec-desc { color: var(--muted); font-size: 14px; max-width: 780px; margin: 0 0 20px; }
+
+    /* Cards & Grids */
+    .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .cards-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--panel); backdrop-filter: blur(10px);
+      border: 1px solid var(--line-soft); border-radius: 14px; padding: 20px;
+      transition: border-color .18s, transform .18s, box-shadow .18s;
+    }
+    .card:hover { border-color: rgba(0, 245, 212, 0.45); transform: translateY(-2px); box-shadow: 0 0 26px rgba(0, 245, 212, 0.1); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .card h3 { margin: 0; font-size: 16.5px; color: #f8fafc; }
+    .tag {
+      font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      border: 1px solid rgba(0, 245, 212, 0.35); color: var(--cyan); background: rgba(0, 245, 212, 0.08);
+      white-space: nowrap;
+    }
+    .tag.v { border-color: rgba(168, 85, 247, 0.45); color: #e9d5ff; background: rgba(168, 85, 247, 0.1); }
+    .tag.g { border-color: rgba(16, 255, 176, 0.45); color: #a7f3d0; background: rgba(16, 255, 176, 0.08); }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-family: var(--mono); font-size: 11px; color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--line-soft);
+      padding: 2px 8px; border-radius: 6px;
+    }
+
+    /* Timeline */
+    .tl { display: grid; gap: 12px; border-left: 2px solid rgba(0, 245, 212, 0.35); padding-left: 18px; margin-left: 6px; }
+    .tl-item {
+      position: relative; background: var(--panel); border: 1px solid var(--line-soft);
+      border-radius: 12px; padding: 14px 18px;
+    }
+    .tl-item::before {
+      content: ""; position: absolute; left: -25px; top: 18px; width: 10px; height: 10px;
+      border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan);
+    }
+    .tl-item .when { font-family: var(--mono); font-size: 12px; color: var(--cyan); font-weight: 700; }
+    .tl-item b { display: block; margin: 2px 0 4px; font-size: 15px; color: #f8fafc; }
+    .tl-item p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    /* Filter tabs for projects */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab {
+      padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-family: var(--mono);
+      border: 1px solid var(--line-soft); background: var(--panel); color: var(--muted); cursor: pointer;
+    }
+    .tab.on { border-color: var(--cyan); color: #03060c; background: var(--cyan); font-weight: 700; box-shadow: 0 0 14px rgba(0, 245, 212, 0.3); }
+
+    /* Footer */
+    footer {
+      margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line-soft);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--dim); font-size: 12.5px; font-family: var(--mono);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 28px; } .cards-2 { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: #fff !important; color: #111 !important; }
+      .grid-bg { background: none !important; }
+      .topbar, .cta-row, .tabs { display: none !important; }
+      .card, .kpi, .tl-item, .term { background: #fff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; color: #111 !important; }
+      h1 .grad { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
+      .card p, .sec-desc, .tl-item p, .kpi span, .hero-sub { color: #334155 !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="grid-bg">
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#top">
+        <div class="logo">DM</div>
+        <div class="brand-txt">
+          <b>Septoff21 · DM</b>
+          <small>QUANT SYSTEMS &amp; AI AGENT ARCHITECT</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#philosophy" data-i18n="nav_phil">Philosophy</a>
+        <a href="#systems" data-i18n="nav_sys">Systems</a>
+        <a href="#timeline" data-i18n="nav_tl">Timeline</a>
+        <a href="#stack" data-i18n="nav_stack">Stack</a>
+        <button class="pill-btn" id="langBtn" type="button">EN / 中文</button>
+        <button class="pill-btn sec" onclick="window.print()" type="button" data-i18n="btn_print">Print / PDF</button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <div class="status-line"><span class="dot"></span><span data-i18n="status">NODE SEPTOFF21 ONLINE · INDEPENDENT BUILDER · NEGATIVE-ENTROPY PROTOCOL</span></div>
+          <h1>
+            <span data-i18n="hero_1">Building Self-Verifying</span><br/>
+            <span class="grad" data-i18n="hero_2">Quant Factories &amp; AI Operating Systems</span>
+          </h1>
+          <p class="hero-sub" data-i18n="hero_sub">
+            Independent quantitative trading systems engineer &amp; AI-native architect. Designing end-to-end MT5 strategy factories, tick-level backtest engines, and persistent multi-agent workflows—with radical anti-overfitting discipline.
+          </p>
+          <div class="quote-box" data-i18n="quote">
+            "If the universe is an experiment, AI is the device built to preserve experimental precision (negative entropy), while abstract humans keep pouring unknown reagents into the flask."
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/Septoff21" target="_blank" rel="noopener">GitHub @Septoff21 ↗</a>
+            <a class="btn" href="#systems" data-i18n="cta_showcase">Explore Systems ↓</a>
+          </div>
+        </div>
+
+        <aside class="term">
+          <div class="term-head">
+            <i></i><i></i><i></i>
+            <span>observer@septoff21:~</span>
+          </div>
+          <div class="term-body">
+            <div><span class="k">$ whoami</span></div>
+            <div><span class="v">DM (Septoff21)</span> <span class="dim">· Independent Quant &amp; AI Systems Builder</span></div>
+            <div style="margin-top:8px"><span class="k">$ cat</span> <span class="p">core_doctrine.yaml</span></div>
+            <div><span class="k">backtest_rule:</span> <span class="v">"No look-ahead, per-trade R, 5 cost tiers"</span></div>
+            <div><span class="k">confirm_year:</span> <span class="v">"Locked; opened ONCE; ledger before read"</span></div>
+            <div><span class="k">null_hypothesis:</span> <span class="v">"Compare every batch vs random entries"</span></div>
+            <div><span class="k">ai_protocol:</span> <span class="g">"Verify independently — optimized != validated"</span></div>
+            <div style="margin-top:8px"><span class="k">$ status</span> <span class="g">--live</span></div>
+            <div><span class="dim">33 FX/Metals/Index markets · 4 MT5 Demo runners · 24/7 loop</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <div class="kpis">
+        <div class="kpi"><b>70+</b><span data-i18n="kpi_1">Owned &amp; mirrored repositories spanning Quant, MQL5 &amp; AI infra</span></div>
+        <div class="kpi"><b>114.7M</b><span data-i18n="kpi_2">Real XAUUSD ticks validated at 0.00 P&amp;L reconciliation error</span></div>
+        <div class="kpi"><b>278</b><span data-i18n="kpi_3">MQL5 Expert Advisors catalogued &amp; audited under 16 rules</span></div>
+        <div class="kpi"><b>13 Gates</b><span data-i18n="kpi_4">S0–S10 strict per-trade gates + random-entry control in DM-MT</span></div>
+      </div>
+
+      <section id="philosophy">
+        <div class="eyebrow" data-i18n="ey_phil">ENGINEERING DOCTRINE</div>
+        <h2 data-i18n="h_phil">Why My Systems Refused to Lie</h2>
+        <p class="sec-desc" data-i18n="desc_phil">
+          Most retail quant tooling optimizes until a curve looks smooth. Every system I build treats statistical self-deception and AI hallucination as primary failure modes.
+        </p>
+        <div class="cards-3">
+          <div class="card">
+            <div class="card-top"><h3 data-i18n="p1_t">Anti-Overfitting &amp; Honest Null</h3><span class="tag">QUANT</span></div>
+            <p data-i18n="p1_p">Strategies are assembled from declarative JSON + DSL formulas (never executed LLM code), judged trade-by-trade in R across 5 cost tiers (T0–T3), and benchmarked against random-entry stand-ins. When no batch beats luck yet, the public board states it openly.</p>
+          </div>
+          <div class="card">
+            <div class="card-top"><h3 data-i18n="p2_t">One-Shot Confirmation Lock</h3><span class="tag v">GOVERNANCE</span></div>
+            <p data-i18n="p2_p">Out-of-sample confirmation years stay unreadable during research &amp; curation. Access is hash-ledgered before opening once—preventing silent data snooping and post-hoc threshold tuning.</p>
+          </div>
+          <div class="card">
+            <div class="card-top"><h3 data-i18n="p3_t">AI as Verified Engineering Team</h3><span class="tag g">AI OPS</span></div>
+            <p data-i18n="p3_p">Built a persistent PA &amp; agent operating system (memory constitution, session-start freshness hooks, 68-item audit checklists, pre-commit secret/leakage guards) so autonomous coding agents ship reproducible systems.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="systems">
+        <div class="eyebrow" data-i18n="ey_sys">FLAGSHIP SYSTEMS</div>
+        <h2 data-i18n="h_sys">Owned Architecture &amp; Production Builds</h2>
+        <div class="tabs">
+          <button class="tab on" data-filter="all" type="button" data-i18n="f_all">All Systems</button>
+          <button class="tab" data-filter="quant" type="button" data-i18n="f_quant">Quant &amp; MT5</button>
+          <button class="tab" data-filter="ai" type="button" data-i18n="f_ai">AI Agents &amp; Infra</button>
+        </div>
+        <div class="cards-2" id="sysGrid">
+          <article class="card" data-cat="quant">
+            <div class="card-top"><h3>DM-MT · MT5 Strategy Factory</h3><span class="tag">FLAGSHIP · 2026.11–12</span></div>
+            <p data-i18n="s_dmmt">24/7 autonomous FX, Gold, Silver &amp; Index strategy factory across 33 symbols. Combines 23 base events + DSL factor library + voting, 13-gate per-trade judging, curated non-overlapping sets, 4 live MT5 demo forward runners, weekly trade-by-trade review, Tailnet research workbench (:8770) &amp; zero-leak public showcase (:8790).</p>
+            <div class="chips"><span class="chip">Python 3.12</span><span class="chip">FastAPI</span><span class="chip">Vue 3</span><span class="chip">SQLite Hash Ledger</span><span class="chip">MT5 API</span></div>
+          </article>
+          <article class="card" data-cat="quant">
+            <div class="card-top"><h3>DM-AlgoLab · Tick Backtest Engine</h3><span class="tag">114.7M TICKS</span></div>
+            <p data-i18n="s_algolab">Transparent tick-level backtest lab built from scratch to replace commercial black boxes: 114M+ real XAUUSD ticks, 0-error P&amp;L self-reconciliation, ablation attribution, honest strategy passports, and 43-gene registry.</p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Parquet</span><span class="chip">Tick Simulation</span><span class="chip">Ablation</span></div>
+          </article>
+          <article class="card" data-cat="quant">
+            <div class="card-top"><h3>EA-LAB &amp; EA-AI-Dev-Standard v3</h3><span class="tag">278 MQL5 EAs</span></div>
+            <p data-i18n="s_ealab">Unified dictionary of 278 MQL5 Expert Advisors with 16 validation rules (real-tick enforcement, profit-concentration &amp; direction-bias checks), plus a 12-chapter MQL5/C++ pitfall manual &amp; 65-item human-AI audit standard.</p>
+            <div class="chips"><span class="chip">MQL5</span><span class="chip">C++ DLL</span><span class="chip">Reverse Engineering</span><span class="chip">PSAR 34/34 Verified</span></div>
+          </article>
+          <article class="card" data-cat="quant">
+            <div class="card-top"><h3>Multi-Asset Pipelines &amp; Live Bridges</h3><span class="tag">EXECUTION</span></div>
+            <p data-i18n="s_exec">End-to-end execution bridges: QuantPulsePro (MT5 EA → Python bridge → MySQL → Telegram → copy-trading), Trading-System (US Equities momentum via moomoo OpenD + MySQL), SDFX (Supply/Demand AI), and Centroid drop-copy reconciliation.</p>
+            <div class="chips"><span class="chip">moomoo OpenD</span><span class="chip">MySQL</span><span class="chip">Telegram Bot</span><span class="chip">Dukascopy / FP</span></div>
+          </article>
+          <article class="card" data-cat="ai">
+            <div class="card-top"><h3>DmClaudePA &amp; OpenClaw Agent OS</h3><span class="tag v">AGENT INFRA</span></div>
+            <p data-i18n="s_pa">Personal AI operating system unifying Obsidian knowledge graph (395-entry path dictionary, 60+ project cards), session-start freshness hooks, daily research briefings, Telegram→WhatsApp monitors, and automated GitHub backups.</p>
+            <div class="chips"><span class="chip">Claude Code</span><span class="chip">OpenClaw</span><span class="chip">Obsidian Dataview</span><span class="chip">systemd / Cron</span></div>
+          </article>
+          <article class="card" data-cat="ai">
+            <div class="card-top"><h3>System-AI (JARVIS HUD) &amp; Titan Brain</h3><span class="tag g">LOCAL AI</span></div>
+            <p data-i18n="s_sysai">Fully local JARVIS-style transparent desktop HUD powered by Gemma 4 + Ollama + Electron with voice interaction, alongside Titan Brain systematic research records, multi-LLM probing (`model-probe`), and Playwright scraping pipelines.</p>
+            <div class="chips"><span class="chip">Electron</span><span class="chip">Ollama / Gemma 4</span><span class="chip">TypeScript</span><span class="chip">Playwright</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="timeline">
+        <div class="eyebrow" data-i18n="ey_tl">EVOLUTION</div>
+        <h2 data-i18n="h_tl">Build Trajectory (2025.08 → 2026.12)</h2>
+        <div class="tl">
+          <div class="tl-item">
+            <div class="when">2026.11 — 2026.12</div>
+            <b data-i18n="t1_t">DM-MT Strategy Factory &amp; Factor Mining Ecosystem</b>
+            <p data-i18n="t1_p">Shipped declarative JSON/DSL strategy factory, 13-gate judge, random-entry null tests, 4 MT5 demo forward lines, weekly trade-review engine (report 61), and public zero-leak showcase; integrated open-source factor research benchmarks (FactorMiner, AlphaMaster, diagnostic, qweave).</p>
+          </div>
+          <div class="tl-item">
+            <div class="when">2026.08 — 2026.10</div>
+            <b data-i18n="t2_t">Self-Built Engines, Look-Ahead Audits &amp; EA Standards</b>
+            <p data-i18n="t2_p">Built DM-AlgoLab (114.7M ticks), verified 4H PSAR across TA-Lib / MT5 / manual math (34/34), caught own ORB look-ahead leakage in audit, reverse-engineered black-box EAs (+1.6σ luck debunked), and authored EA-AI-Dev-Standard v3.</p>
+          </div>
+          <div class="tl-item">
+            <div class="when">2026.03 — 2026.07</div>
+            <b data-i18n="t3_t">AI Agent Operating System &amp; Multi-Market Execution</b>
+            <p data-i18n="t3_p">Launched DmClaudePA knowledge &amp; automation vault (1,000+ commits in 63 days), US-equity moomoo momentum system, GoldArena/QuantPulsePro signal pipelines, and local System-AI JARVIS HUD.</p>
+          </div>
+          <div class="tl-item">
+            <div class="when">2025.08 — 2026.02</div>
+            <b data-i18n="t4_t">Full-Stack Web, CRM &amp; AI-Native Transition</b>
+            <p data-i18n="t4_p">Shipped TypeScript/React/Node/Laravel trading CRMs, chatflow automation, and lead-scraping pipelines before transitioning fully into AI-directed systems engineering.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="stack">
+        <div class="eyebrow" data-i18n="ey_stack">CAPABILITIES</div>
+        <h2 data-i18n="h_stack">Core Technical Matrix</h2>
+        <div class="cards-3">
+          <div class="card">
+            <div class="card-top"><h3>Quant &amp; Trading</h3><span class="tag">CORE</span></div>
+            <div class="chips">
+              <span class="chip">MQL5 / C++ DLL</span><span class="chip">MT5 Python API</span><span class="chip">moomoo OpenD</span>
+              <span class="chip">Tick Backtesting</span><span class="chip">DSL Formula Parsing</span><span class="chip">TA-Lib / Polars</span>
+              <span class="chip">Deflated Sharpe / Null Tests</span><span class="chip">Dukascopy / FP Markets</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-top"><h3>AI &amp; Autonomous Ops</h3><span class="tag v">AGENTIC</span></div>
+            <div class="chips">
+              <span class="chip">Claude Code / OpenClaw</span><span class="chip">Gemini / OpenAI / Ollama</span><span class="chip">Hooks &amp; Pre-commit Guards</span>
+              <span class="chip">Anti-Fabrication Audits</span><span class="chip">Obsidian Knowledge Graph</span><span class="chip">Playwright Automation</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-top"><h3>Backend &amp; Infrastructure</h3><span class="tag g">FULL STACK</span></div>
+            <div class="chips">
+              <span class="chip">Python 3.12+ (FastAPI / Flask)</span><span class="chip">TypeScript / Vue 3 / React</span><span class="chip">MySQL / SQLite (WAL)</span>
+              <span class="chip">Tailscale / Funnel</span><span class="chip">Docker / PM2 / systemd</span><span class="chip">Telegram / Meta APIs</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>SEPTOFF21 // NEGATIVE-ENTROPY PROTOCOL ACTIVE</span>
+      <span><a href="https://github.com/Septoff21" target="_blank" rel="noopener">github.com/Septoff21</a></span>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function () {
+  const ZH = {
+    nav_phil: '工程哲学', nav_sys: '核心系统', nav_tl: '演进轨迹', nav_stack: '技术矩阵', btn_print: '打印 / PDF',
+    status: '节点 SEPTOFF21 在线 · 独立系统架构师 · 减熵协议运行中',
+    hero_1: '构建可自我验证的', hero_2: '量化策略工厂与 AI 操作系统',
+    hero_sub: '独立量化交易系统工程师与 AI 原生架构师。全栈自研 MT5 策略工厂、Tick 级回测引擎与持久化多 Agent 工作流——以极度严苛的反过拟合与防自欺纪律为核心壁垒。',
+    quote: '「如果宇宙是一场实验，AI 是用来维持实验精准度的设备（减熵），而抽象的人类才是那个不断往试管里加未知试剂、试图炸掉实验室的疯狂科学家（增熵）。」',
+    cta_showcase: '查看代表系统 ↓',
+    kpi_1: '自研与镜像代码库，横跨量化研究、MQL5 与 AI 基础设施',
+    kpi_2: '真实 XAUUSD Tick 级回测验证，账目盈亏对账误差 0.00',
+    kpi_3: '278 个 MQL5 EA 字典化归档与 16 条严格风控规则审计',
+    kpi_4: 'DM-MT 13 道逐笔闸门（S0–S10）+ 随机进场对照组检验',
+    ey_phil: '工程哲学', h_phil: '为什么我的系统绝不粉饰结果',
+    desc_phil: '绝大多数散户与商业回测工具都在不断调参直到曲线好看。我设计的每一套系统，都把「统计自欺」和「AI 编造」视为头号故障模式。',
+    p1_t: '反过拟合与诚实零假设',
+    p1_p: '策略全部由声明式 JSON 与 DSL 公式拼装（绝不执行生成代码），按笔按 R 经过 5 档真实成本（T0–T3）检验，并与随机进场替身对照。还没明显打赢运气时，公开页照实写出来。',
+    p2_t: '确认年一次性锁死',
+    p2_p: '样本外确认年在研究与挑选阶段完全不可读；开封前先写入哈希账本，每个策略终身只允许验证一次，彻底杜绝隐性偷看与事后改规则。',
+    p3_t: '把 AI 当工程团队严格审计',
+    p3_p: '自建持久化 PA 与 Agent 操作系统（记忆宪法、启动新鲜度钩子、68 项审计清单、提交前防泄漏/密钥守卫），确保自主编程 Agent 交付可复现的生产代码。',
+    ey_sys: '代表系统', h_sys: '个人全栈拥有与生产级构建',
+    f_all: '全部系统', f_quant: '量化与 MT5', f_ai: 'AI Agent 与基建',
+    s_dmmt: '面向外汇、黄金、白银与股指 33 个品种的 24/7 策略工厂。融合 23 种基础事件 + DSL 因子库投票、13 道逐笔闸门、去重筛选、4 个 MT5 模拟前向实单测试、每周逐笔复盘（61 号报告）、Tailnet 研究台（:8770）与零泄露公开展示版（:8790）。',
+    s_algolab: '为拆穿商业黑盒而一天内从零打造的透明 Tick 回测实验室：1.147 亿条真实 XAUUSD Tick、P&L 自检 0 误差、消融归因、诚实策略护照与 43 基因注册表。',
+    s_ealab: '将 278 个 MQL5 EA 纳入统一字典库与 16 条验证规则（强制真实 Tick、单月利润集中度、多空偏向检验），并撰写 12 章 MQL5/C++ 易错手册与 65 条人机协作审计规范。',
+    s_exec: '端到端交易链路：QuantPulsePro（MT5 EA → Python 桥 → MySQL → Telegram → 跟单）、美股动量系统（moomoo OpenD + MySQL）、SDFX 供需 AI 管线与 Centroid 对账。',
+    s_pa: '个人 AI 操作系统：打通 Obsidian 知识图谱（395 条路径字典、60+ 项目卡）、会话启动审计钩子、每日研究简报、Telegram→WhatsApp 监控与自动 GitHub 灾备。',
+    s_sysai: '纯本地运行的 JARVIS 风格透明桌面 HUD（Gemma 4 + Ollama + Electron 语音交互），结合 Titan Brain 系统化研究档案、多模型能力探针与 Playwright 自动化情报管线。',
+    ey_tl: '演进轨迹', h_tl: '技术进化时间线（2025.08 → 2026.12）',
+    t1_t: 'DM-MT 策略工厂与因子挖掘生态',
+    t1_p: '交付声明式 JSON/DSL 策略工厂、13 道闸门判定器、随机进场替身对照、4 户 MT5 前向实单、每周逐笔复盘引擎及公开展示版；并对照整合 FactorMiner、AlphaMaster、diagnostic、qweave 等开源因子与检验架构。',
+    t2_t: '自研回测引擎、前视泄漏审计与 EA 工程标准',
+    t2_p: '打造 DM-AlgoLab（1.147 亿 Tick），完成 4H PSAR 三方 34/34 交叉验证，在 ORB 审计中主动抓出自己的前视泄漏并推翻结论，逆向拆解黑盒 EA 并撰写 EA-AI-Dev-Standard v3。',
+    t3_t: 'AI Agent 操作系统与多市场执行链路',
+    t3_p: '建立 DmClaudePA 知识与自动化中枢（63 天 1000+ 提交）、moomoo 美股动量系统、黄金信号流水线与本地 JARVIS 桌面端 System-AI。',
+    t4_t: '全栈 Web、CRM 工具链与 AI 原生转型',
+    t4_p: '交付 TypeScript/React/Node/Laravel 交易 CRM、自动化消息流与数据采集工具，随后全面转向 AI 指挥型量化与系统架构研发。',
+    ey_stack: '能力维度', h_stack: '核心技术栈矩阵'
+  };
+  const EN = {};
+  document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.textContent; });
+  let lang = 'en';
+  const btn = document.getElementById('langBtn');
+  btn.addEventListener('click', () => {
+    lang = lang === 'en' ? 'zh' : 'en';
+    const dict = lang === 'zh' ? ZH : EN;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (dict[k]) el.textContent = dict[k];
+    });
+  });
+
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+      t.classList.add('on');
+      const f = t.dataset.filter;
+      document.querySelectorAll('#sysGrid .card').forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
