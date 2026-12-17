@@ -133,7 +133,7 @@
     }
     .metric span { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); line-height: 1.4; }
 
-    /* Animated TradingView Execution & Profit Panel */
+    /* Animated TradingView Execution & Strategy Tester Panel */
     .tv-panel {
       margin-top: 22px;
       background: var(--surface);
@@ -151,8 +151,30 @@
       font-size: 10.5px; padding: 1px 7px; border-radius: 4px;
       background: rgba(8, 153, 129, 0.14); color: var(--pos); border: 1px solid rgba(8, 153, 129, 0.35);
     }
-    .tv-head-r { display: flex; align-items: center; gap: 14px; font-size: 11.5px; color: var(--muted); }
+    .tv-head-r { display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; }
     .tv-pnl { font-weight: 700; color: var(--pos); font-variant-numeric: tabular-nums; }
+    .tv-stats-bar {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px;
+      background: var(--border); border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+    }
+    .tv-stat { background: var(--surface); padding: 8px 12px; }
+    .tv-stat span { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .tv-stat b { font-size: 13.5px; color: var(--text-strong); font-variant-numeric: tabular-nums; }
+    .tv-tabs {
+      display: flex; gap: 2px; padding: 6px 12px 0; background: var(--surface-2); border-bottom: 1px solid var(--border);
+    }
+    .tv-tab {
+      border: none; background: transparent; color: var(--muted); padding: 6px 12px;
+      font-size: 12px; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; font-family: var(--sans);
+    }
+    .tv-tab.on { color: var(--text-strong); border-bottom-color: var(--accent); }
+    .tv-view { display: none; }
+    .tv-view.on { display: block; }
+    .tv-subtable { width: 100%; border-collapse: collapse; font-size: 12.5px; font-family: var(--mono); min-width: 520px; }
+    .tv-subtable th { background: var(--surface-2); padding: 8px 12px; font-size: 10.5px; color: var(--muted); text-align: left; border-bottom: 1px solid var(--border); }
+    .tv-subtable td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text); }
+    .tv-subtable tr:last-child td { border-bottom: none; }
     .tv-canvas-box { position: relative; height: 290px; background: var(--bg); }
     #tvCanvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
     .tv-hud {
@@ -166,6 +188,18 @@
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
       padding: 7px 15px; border-top: 1px solid var(--border);
       font-size: 11.5px; color: var(--muted); font-family: var(--mono);
+    }
+    /* Visual Closed-Loop Nodes */
+    .loop-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+    }
+    .loop-fb-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
+    }
+    @media (max-width: 780px) {
+      .tv-stats-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .loop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .loop-fb-grid { grid-template-columns: 1fr; }
     }
 
     /* Sections */
@@ -292,7 +326,7 @@
       <div class="metric"><b>4 Lines</b><span data-i18n="k4">Live MT5 demo forward runners with hourly H1 execution &amp; attribution</span></div>
     </div>
 
-    <!-- Animated TradingView Candle + Profit Flow Panel -->
+    <!-- Animated TradingView Candle + Strategy Tester Panel -->
     <div class="tv-panel">
       <div class="tv-head">
         <div class="tv-head-l">
@@ -305,13 +339,44 @@
           <button id="tvReplay" class="btn-outline" type="button" data-i18n="tv_replay">Replay</button>
         </div>
       </div>
-      <div class="tv-canvas-box">
-        <canvas id="tvCanvas"></canvas>
-        <div class="tv-hud" id="tvHud">OHLC · Execution Simulation</div>
+      <div class="tv-stats-bar">
+        <div class="tv-stat"><span data-i18n="st_tr">Closed Trades</span><b id="stTrades">0 / 5</b></div>
+        <div class="tv-stat"><span data-i18n="st_wr">Win Rate</span><b id="stWin">—</b></div>
+        <div class="tv-stat"><span data-i18n="st_pf">Profit Factor</span><b id="stPf">—</b></div>
+        <div class="tv-stat"><span data-i18n="st_exp">Expectancy</span><b id="stExp">—</b></div>
+        <div class="tv-stat"><span data-i18n="st_dd">Max Drawdown</span><b id="stDd">0.0R</b></div>
+      </div>
+      <div class="tv-tabs">
+        <button class="tv-tab on" data-tv="chart" type="button" data-i18n="tab_chart">Chart &amp; Equity</button>
+        <button class="tv-tab" data-tv="trades" type="button" data-i18n="tab_trades">Trade Ledger (R)</button>
+        <button class="tv-tab" data-tv="costs" type="button" data-i18n="tab_costs">Cost Stress (T0–T3)</button>
+      </div>
+      <div id="tv-chart" class="tv-view on">
+        <div class="tv-canvas-box">
+          <canvas id="tvCanvas"></canvas>
+          <div class="tv-hud" id="tvHud">OHLC · Execution Simulation</div>
+        </div>
+      </div>
+      <div id="tv-trades" class="tv-view" style="overflow-x:auto">
+        <table class="tv-subtable">
+          <thead><tr><th>#</th><th data-i18n="tl_side">Side</th><th data-i18n="tl_in">Entry Bar</th><th data-i18n="tl_out">Exit Bar</th><th data-i18n="tl_cost">Cost Tier</th><th data-i18n="tl_r">Net R</th></tr></thead>
+          <tbody id="tvTradeRows"></tbody>
+        </table>
+      </div>
+      <div id="tv-costs" class="tv-view" style="overflow-x:auto">
+        <table class="tv-subtable">
+          <thead><tr><th data-i18n="ct_tier">Cost Tier</th><th data-i18n="ct_assump">Modeling Assumption</th><th data-i18n="ct_net">Illustrative Net R</th><th data-i18n="ct_verdict">Gate Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>T0</b></td><td data-i18n="ct0">Raw mid-quote (frictionless baseline)</td><td style="color:var(--pos)">+8.2R</td><td>Baseline Only</td></tr>
+            <tr><td><b>REAL</b></td><td data-i18n="ct1">Live measured broker median spread + commission</td><td style="color:var(--pos)">+7.3R</td><td>Reference</td></tr>
+            <tr><td><b>T2 (Gate)</b></td><td data-i18n="ct2">Conservative stress spread + rollover + adverse slippage</td><td style="color:var(--pos)"><b>+6.8R</b></td><td style="color:var(--pos)">PASS</td></tr>
+            <tr><td><b>T3</b></td><td data-i18n="ct3">Severe stress test (2x slippage + rollover tail)</td><td style="color:var(--pos)">+5.4R</td><td>Stress Survives</td></tr>
+          </tbody>
+        </table>
       </div>
       <div class="tv-foot">
-        <span data-i18n="tv_legend">▲ Entry  ● Take-Profit / Stop  — Post-Cost Equity Curve vs Null Baseline</span>
-        <span data-i18n="tv_disc">Illustrative execution animation only · Proprietary signals remain private</span>
+        <span data-i18n="tv_legend">▲ Entry  ● Net Equity (R)  — Null Baseline</span>
+        <span data-i18n="tv_disc">Illustrative execution simulation only · Proprietary signals remain private</span>
       </div>
     </div>
 
@@ -327,7 +392,7 @@
           <b style="font-size:14.5px;color:var(--text-strong)" data-i18n="loop_title">Closed-Loop Research &amp; Execution Architecture</b>
           <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted)" data-i18n="loop_hint">Click any stage to inspect hard invariants &amp; feedback loop</span>
         </div>
-        <div id="loopNodes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
+        <div id="loopNodes" class="loop-grid">
           <button type="button" class="loop-node on" data-node="n1" style="text-align:left;background:var(--surface-2);border:1px solid var(--accent);border-radius:5px;padding:10px 12px;cursor:pointer;color:var(--text)">
             <span style="display:block;font-family:var(--mono);font-size:10.5px;color:var(--accent);font-weight:700">01 · DATA</span>
             <b style="font-size:13px;color:var(--text-strong)" data-i18n="ln1">Point-in-Time Feeds</b>
@@ -345,8 +410,18 @@
             <b style="font-size:13px;color:var(--text-strong)" data-i18n="ln4">Random Control &amp; Lock</b>
           </button>
           <button type="button" class="loop-node" data-node="n5" style="text-align:left;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:5px;padding:10px 12px;cursor:pointer;color:var(--text)">
-            <span style="display:block;font-family:var(--mono);font-size:10.5px;color:var(--pos);font-weight:700">05 · FEEDBACK</span>
-            <b style="font-size:13px;color:var(--text-strong)" data-i18n="ln5">Forward &amp; Attribution</b>
+            <span style="display:block;font-family:var(--mono);font-size:10.5px;color:var(--pos);font-weight:700">05 · FORWARD</span>
+            <b style="font-size:13px;color:var(--text-strong)" data-i18n="ln5">Demo Live &amp; Parity</b>
+          </button>
+        </div>
+        <div class="loop-fb-grid">
+          <button type="button" class="loop-node" data-node="fb1" style="text-align:left;background:var(--bg);border:1px solid var(--border-strong);border-left:3px solid var(--pos);border-radius:5px;padding:9px 12px;cursor:pointer;color:var(--text)">
+            <span style="display:block;font-family:var(--mono);font-size:10.5px;color:var(--pos);font-weight:700">← FEEDBACK A · ATTRIBUTION</span>
+            <b style="font-size:12.5px;color:var(--text-strong)" data-i18n="lfb1">Weekly Trade-by-Trade Review (Entry / Exit / Slippage)</b>
+          </button>
+          <button type="button" class="loop-node" data-node="fb2" style="text-align:left;background:var(--bg);border:1px solid var(--border-strong);border-left:3px solid #f59e0b;border-radius:5px;padding:9px 12px;cursor:pointer;color:var(--text)">
+            <span style="display:block;font-family:var(--mono);font-size:10.5px;color:#f59e0b;font-weight:700">← FEEDBACK B · LEDGER → STAGE 02</span>
+            <b style="font-size:12.5px;color:var(--text-strong)" data-i18n="lfb2">Append-Only Hash Ledger &amp; Hypothesis Pruning</b>
           </button>
         </div>
         <div id="loopDetail" style="margin-top:10px;padding:11px 14px;border-radius:5px;background:var(--bg);border:1px solid var(--border);border-left:3px solid var(--accent);font-size:13px;color:var(--text);">
@@ -514,12 +589,19 @@
     k4: '接入实盘模拟户、每小时按 H1 收盘执行与归因的前向线',
     tv_badge: 'K 线交易执行 & R 收益曲线动画演示',
     tv_pause: '暂停', tv_resume: '继续', tv_replay: '重播',
-    tv_legend: '▲ 开仓入场  ● 止盈 / 止损平仓  — 扣成本净值曲线 vs 零假设基准',
+    st_tr: '已平仓笔数', st_wr: '胜率', st_pf: '盈亏比因子', st_exp: '单笔期望', st_dd: '最大回撤',
+    tab_chart: 'K 线与净值曲线', tab_trades: '逐笔成交账本 (R)', tab_costs: '五档成本压力 (T0–T3)',
+    tl_side: '方向', tl_in: '进场 K 线', tl_out: '平仓 K 线', tl_cost: '成本档', tl_r: '净收益 (R)',
+    ct_tier: '成本档位', ct_assump: '建模假设', ct_net: '示例净收益', ct_verdict: '闸门结果',
+    ct0: '理想中间价（无滑点/点差基准）', ct1: '实测券商中位点差 + 手续费', ct2: '保守压力点差 + 隔夜利息 + 不利滑点', ct3: '极端压力测试（双倍滑点与尾端展期）',
+    tv_legend: '▲ 开仓入场  ● 扣成本净值曲线 (R)  — 零假设基准',
     tv_disc: '仅作交易执行动画演示 · 不包含任何私有策略规则',
     h_meth: '研究与风控方法论', sub_meth: '先立检验尺度，再谈参数优化',
     loop_title: '研究与执行闭环架构（Closed-Loop Architecture）',
-    loop_hint: '点击任意环节查看硬约束与反馈链路',
-    ln1: '时点行情与实测点差', ln2: '因果特征与声明式 DSL', ln3: '五档成本与十三闸门', ln4: '零假设对照与 OOS 锁', ln5: '前向实单与归因回流',
+    loop_hint: '点击任意环节或反馈总线查看硬约束',
+    ln1: '时点行情与实测点差', ln2: '因果特征与声明式 DSL', ln3: '五档成本与十三闸门', ln4: '零假设对照与 OOS 锁', ln5: '模拟实单与影子对账',
+    lfb1: '每周逐笔归因复盘（进场 / 出场 / 执行滑点）',
+    lfb2: '只增哈希账本与失败假设剪枝 → 回流 Stage 02',
     r1_t: '零前视泄漏与因果一致性',
     r1_p: '所有信号严格基于已收盘 K 线并在下一根开盘成交；特征与指标入库前均须通过未来 K 线扰动测试及跨库对齐校验（Python / TA-Lib / MQL5）。',
     r2_t: '保守的真实交易成本建模',
@@ -803,7 +885,36 @@
 
     tvLiveR.textContent = (lang === 'zh' ? '累计 ' : 'Net ') + (shownR >= 0 ? '+' : '') + shownR.toFixed(1) + 'R';
     tvLiveR.style.color = shownR >= 0 ? 'var(--pos)' : 'var(--neg)';
+
+    // Update live Strategy Tester metrics bar
+    const done = trades.filter(tr => visibleF >= tr.exit + 0.3);
+    const wins = done.filter(tr => tr.r > 0).reduce((a, b) => a + b.r, 0);
+    const losses = Math.abs(done.filter(tr => tr.r < 0).reduce((a, b) => a + b.r, 0));
+    const winN = done.filter(tr => tr.r > 0).length;
+    document.getElementById('stTrades').textContent = `${done.length} / ${trades.length}`;
+    document.getElementById('stWin').textContent = done.length ? Math.round((winN / done.length) * 100) + '%' : '—';
+    document.getElementById('stPf').textContent = done.length ? (losses > 0 ? (wins / losses).toFixed(2) : (wins > 0 ? '∞' : '—')) : '—';
+    document.getElementById('stExp').textContent = done.length ? ((shownR / done.length) >= 0 ? '+' : '') + (shownR / done.length).toFixed(2) + 'R' : '—';
+    let peak = 0, maxDd = 0;
+    for (let i = 0; i <= Math.min(TOTAL - 1, fullCount); i++) {
+      if (eq[i] > peak) peak = eq[i];
+      if (peak - eq[i] > maxDd) maxDd = peak - eq[i];
+    }
+    document.getElementById('stDd').textContent = maxDd > 0 ? `-${maxDd.toFixed(1)}R` : '0.0R';
   }
+
+  // Populate simulated Trade Ledger table + tabs
+  document.getElementById('tvTradeRows').innerHTML = trades.map((tr, idx) =>
+    `<tr><td>#${idx + 1}</td><td style="color:${tr.side>0?'var(--pos)':'var(--neg)'}">${tr.side>0?'LONG':'SHORT'}</td><td>Bar ${tr.entry+1}</td><td>Bar ${tr.exit+1}</td><td>T2</td><td style="color:${tr.r>0?'var(--pos)':'var(--neg)'};font-weight:700">${tr.r>0?'+':''}${tr.r.toFixed(1)}R</td></tr>`
+  ).join('');
+  document.querySelectorAll('.tv-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tv-tab').forEach(x => x.classList.remove('on'));
+      document.querySelectorAll('.tv-view').forEach(x => x.classList.remove('on'));
+      btn.classList.add('on');
+      document.getElementById('tv-' + btn.dataset.tv).classList.add('on');
+    });
+  });
 
   function loop(ts) {
     const dt = Math.min(0.08, (ts - lastTs) / 1000);
@@ -842,14 +953,18 @@
       n2: '02 · Signals built strictly on closed bars and parsed from declarative JSON/DSL specs—zero raw LLM-generated code execution. Hypothesis priors update only from verified ledger feedback.',
       n3: '03 · Every candidate is evaluated trade-by-trade in R across 5 real cost stress tiers (T0–T3) and 13 pass/fail gates (S0–S10). Failed strategies stay permanently logged.',
       n4: '04 · Selected cohorts are benchmarked against random-entry stand-ins to reject luck, then evaluated once against a SHA-256 hash-locked out-of-sample confirmation year.',
-      n5: '05 · Live H1 demo forward runners execute trades alongside shadow benchmarks. Weekly trade-by-trade attribution isolates entry edge, exit decay, and execution slippage—feeding diagnostics back into Stage 02.'
+      n5: '05 · Live H1 demo forward runners execute trades alongside shadow benchmarks across 4 accounts with zero real-money exposure.',
+      fb1: 'FEEDBACK A · Weekly trade-by-trade review classifies every loss into entry edge, exit decay, or execution/runner slippage by fixed rules.',
+      fb2: 'FEEDBACK B · Every evaluated strategy and failed hypothesis stays permanently in an append-only hash ledger, refining Stage 02 priors without relaxing gates.'
     },
     zh: {
       n1: '01 · 只读采集券商 M1 与 Tick 行情及实测点差、隔夜利息；严格遵循时点隔离，研究与挑选阶段永远读不到样本外确认年数据。',
       n2: '02 · 所有信号严格基于已收盘 K 线，由声明式 JSON/DSL 解析执行（杜绝直接运行模型裸代码）；仅依据已归档的复盘反馈迭代先验假设空间。',
       n3: '03 · 每个候选策略按笔以 R 为单位接受五档成本压力测试（T0–T3）与 13 道硬性闸门（S0–S10）检验；淘汰策略永久记入只增账本，绝不为好看放宽门槛。',
       n4: '04 · 入选策略组必须先与「随机进场替身」同规则对比以剔除运气成分，再在 SHA-256 哈希记账锁定的样本外确认年进行终身仅一次验证。',
-      n5: '05 · 4 条 MT5 模拟前向线按 H1 收盘执行实单并与影子运行器实时对照；每周逐笔归因拆解进场优势、出场回撤与执行滑点，把结构性反馈回流至第 02 步。'
+      n5: '05 · 4 条 MT5 模拟前向线按 H1 收盘执行实单并与影子运行器实时对照，全程零真钱风险。',
+      fb1: 'FEEDBACK A · 每周按固定规则逐笔归因复盘，将每一笔亏损拆解为：进场没优势、出场回撤或执行/运行器滑点。',
+      fb2: 'FEEDBACK B · 所有试过的策略与失败假设永久写入只增哈希账本，用于剪枝并反向指导第 02 步假设空间，绝不为迎合曲线放宽闸门。'
     }
   };
   let curLoop = 'n1';
