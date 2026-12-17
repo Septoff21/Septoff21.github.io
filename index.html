@@ -1,27 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DM (Septoff21) — AI-Native Systems &amp; Quant Factory Architect</title>
-  <meta name="description" content="Not a traditional hand-coder — an AI-native systems architect going deep on AI governance, independent cross-model grading, and anti-overfitting quant factories." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300f5d4'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M7 22l6-7 5 4 7-9' stroke='%2304070d' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <title>DM (Septoff21) · 独立量化系统 &amp; AI 工程架构师</title>
+  <meta name="description" content="DM (Septoff21) — 用深度 AI 工程打造 MT5 量化策略工厂、Tick 级回测引擎与自动化系统。中文 / English。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f17' stroke='%2326a69a' stroke-width='2'/%3E%3Cline x1='10' y1='7' x2='10' y2='25' stroke='%2326a69a' stroke-width='2'/%3E%3Crect x='7' y='11' width='6' height='10' fill='%2326a69a'/%3E%3Cline x1='22' y1='6' x2='22' y2='24' stroke='%23ef5350' stroke-width='2'/%3E%3Crect x='19' y='10' width='6' height='8' fill='%23ef5350'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #02050b;
-      --panel: rgba(8, 14, 26, 0.72);
-      --panel-strong: rgba(10, 18, 34, 0.90);
-      --cyan: #00f5d4;
-      --sky: #38bdf8;
-      --violet: #a855f7;
-      --pink: #ec4899;
-      --emerald: #10ffb0;
-      --amber: #fbbf24;
-      --text: #f8fafc;
+      --bg: #080b10;
+      --bg-2: #0d121b;
+      --panel: #101622;
+      --panel-2: #151d2c;
+      --line: #1e293b;
+      --line-hi: #2b3b54;
+      --bull: #26a69a;
+      --bull-glow: rgba(38, 166, 154, 0.24);
+      --bear: #ef5350;
+      --gold: #f59e0b;
+      --blue: #38bdf8;
+      --text: #f1f5f9;
       --muted: #94a3b8;
       --dim: #64748b;
-      --line: rgba(0, 245, 212, 0.22);
-      --line-soft: rgba(148, 163, 184, 0.14);
       --mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
@@ -34,621 +34,735 @@
       font-family: var(--sans);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
-    #fxCanvas {
-      position: fixed; inset: 0; width: 100%; height: 100%;
-      z-index: 0; pointer-events: none; opacity: 0.62;
-    }
-    .grid-bg {
-      position: relative; z-index: 1; min-height: 100vh;
-      background:
-        radial-gradient(1100px 540px at 8% -6%, rgba(0, 245, 212, 0.16), transparent 62%),
-        radial-gradient(960px 500px at 94% 8%, rgba(168, 85, 247, 0.16), transparent 60%),
-        radial-gradient(720px 420px at 50% 62%, rgba(56, 189, 248, 0.06), transparent 65%),
-        linear-gradient(rgba(0, 245, 212, 0.025) 1px, transparent 1px) 0 0 / 100% 44px,
-        linear-gradient(90deg, rgba(0, 245, 212, 0.025) 1px, transparent 1px) 0 0 / 44px 100%;
-    }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px 76px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 18px 64px; }
 
-    /* Top Nav */
-    .topbar {
+    /* MT5 Top Toolbar */
+    .mt-bar {
       position: sticky; top: 0; z-index: 30;
-      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-      padding: 13px 18px;
-      background: rgba(2, 5, 11, 0.80);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--line);
-      border-top: none;
-      border-radius: 0 0 16px 16px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 245, 212, 0.08);
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 10px 16px;
+      background: rgba(11, 15, 23, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
-    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text); }
-    .logo {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--cyan), var(--sky) 50%, var(--violet));
-      color: #02050b; font-weight: 900; font-family: var(--mono); font-size: 13px;
-      display: grid; place-items: center;
-      box-shadow: 0 0 22px rgba(0, 245, 212, 0.5);
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 7px; background: var(--panel-2);
+      border: 1px solid var(--line-hi); display: grid; place-items: center;
     }
-    .brand-txt b { display: block; font-size: 15px; letter-spacing: .04em; }
-    .brand-txt small { display: block; font-size: 10.5px; color: var(--cyan); font-family: var(--mono); letter-spacing: .08em; }
+    .brand-txt b { display: block; font-size: 14.5px; letter-spacing: .03em; }
+    .brand-txt small { display: block; font-size: 10.5px; color: var(--gold); font-family: var(--mono); }
+
     .nav-links { display: flex; align-items: center; gap: 16px; margin-left: auto; flex-wrap: wrap; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; transition: color .15s; }
-    .nav-links a:hover { color: var(--cyan); text-shadow: 0 0 10px rgba(0, 245, 212, 0.45); }
-    .pill-btn {
-      border: 1px solid var(--line); background: rgba(0, 245, 212, 0.08);
-      color: var(--cyan); padding: 5px 12px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--mono);
-      transition: all .18s;
-    }
-    .pill-btn:hover { background: rgba(0, 245, 212, 0.2); box-shadow: 0 0 16px rgba(0, 245, 212, 0.3); }
-    .pill-btn.sec { border-color: rgba(168, 85, 247, 0.45); background: rgba(168, 85, 247, 0.12); color: #e9d5ff; }
-    .pill-btn.sec:hover { background: rgba(168, 85, 247, 0.25); box-shadow: 0 0 16px rgba(168, 85, 247, 0.35); }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
 
-    /* Hero */
-    .hero { padding: 48px 0 28px; display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(300px, 1fr); gap: 28px; align-items: center; }
-    .status-line {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 13px; border-radius: 999px;
-      border: 1px solid rgba(16, 255, 176, 0.38); background: rgba(16, 255, 176, 0.08);
-      color: #a7f3d0; font-size: 11.5px; font-family: var(--mono); margin-bottom: 16px;
-      box-shadow: 0 0 18px rgba(16, 255, 176, 0.12);
+    .lang-seg {
+      display: inline-flex; border: 1px solid var(--line-hi); border-radius: 7px; overflow: hidden;
+      background: var(--bg);
     }
-    .dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald); animation: pulse 1.8s infinite;
+    .lang-seg button {
+      border: none; background: transparent; color: var(--muted); padding: 5px 11px;
+      font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--sans);
     }
-    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.85); } }
-    h1 {
-      margin: 0 0 14px; font-size: clamp(30px, 4.3vw, 48px); line-height: 1.12;
-      font-weight: 800; letter-spacing: -0.025em;
+    .lang-seg button.on { background: var(--bull); color: #051311; }
+    .btn-sm {
+      border: 1px solid var(--line-hi); background: var(--panel-2); color: var(--text);
+      padding: 5px 11px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    h1 .grad {
-      background: linear-gradient(90deg, var(--cyan), var(--sky) 45%, var(--violet) 85%, var(--pink));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 0 22px rgba(0, 245, 212, 0.28));
-    }
-    .hero-sub { color: #cbd5e1; font-size: 15.5px; max-width: 660px; margin: 0 0 18px; }
-    .quote-box {
-      border-left: 3px solid var(--violet);
-      background: linear-gradient(90deg, rgba(168, 85, 247, 0.14), rgba(8, 14, 26, 0.45));
-      padding: 11px 15px; border-radius: 0 12px 12px 0;
-      color: #e9d5ff; font-size: 13.5px; margin-bottom: 22px; max-width: 660px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
-    }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 13.5px;
-      text-decoration: none; border: 1px solid var(--line); color: #e2e8f0;
-      background: var(--panel); backdrop-filter: blur(10px); transition: all .18s;
-    }
-    .btn:hover { border-color: var(--cyan); color: #fff; box-shadow: 0 0 20px rgba(0, 245, 212, 0.26); transform: translateY(-1px); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), #06b6d4); color: #02050b; border-color: transparent;
-      box-shadow: 0 0 24px rgba(0, 245, 212, 0.35);
-    }
-    .btn-primary:hover { color: #02050b; box-shadow: 0 0 34px rgba(0, 245, 212, 0.55); }
+    .btn-sm:hover { border-color: var(--gold); color: var(--gold); }
 
-    /* Terminal Card */
-    .term {
-      position: relative;
-      background: var(--panel-strong);
-      border: 1px solid rgba(0, 245, 212, 0.42);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 0 44px rgba(0, 245, 212, 0.14), 0 0 28px rgba(168, 85, 247, 0.10), 0 22px 50px rgba(0, 0, 0, 0.6);
-    }
-    .term-head {
-      display: flex; align-items: center; gap: 7px; padding: 10px 14px;
-      background: rgba(15, 23, 42, 0.92); border-bottom: 1px solid var(--line-soft);
+    /* Ticker Tape */
+    .tape {
+      display: flex; align-items: center; gap: 18px; overflow-x: auto; white-space: nowrap;
+      padding: 7px 14px; margin-top: 12px;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
       font-family: var(--mono); font-size: 11.5px; color: var(--muted);
     }
-    .term-head i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-    .term-head i:nth-child(1) { background: #ff5f56; }
-    .term-head i:nth-child(2) { background: #ffbd2e; }
-    .term-head i:nth-child(3) { background: #27c93f; }
-    .term-head span { margin-left: auto; color: var(--cyan); }
-    .term-body { padding: 16px 18px; font-family: var(--mono); font-size: 12.2px; line-height: 1.72; color: #cbd5e1; }
-    .term-body .k { color: var(--cyan); }
-    .term-body .v { color: #f8fafc; }
-    .term-body .p { color: #d8b4fe; }
-    .term-body .g { color: var(--emerald); }
-    .term-body .dim { color: var(--dim); }
-
-    /* KPI Strip */
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin: 14px 0 40px; }
-    .kpi {
-      background: var(--panel); backdrop-filter: blur(12px);
-      border: 1px solid var(--line-soft); border-top: 2px solid var(--cyan);
-      border-radius: 13px; padding: 17px 18px;
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
-      transition: transform .18s, border-color .18s, box-shadow .18s;
+    .tape b { color: var(--text); }
+    .tape .up { color: var(--bull); }
+    .tape .au { color: var(--gold); }
+    .dot-live {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--bull);
+      margin-right: 6px; box-shadow: 0 0 8px var(--bull); animation: blink 1.8s infinite;
     }
-    .kpi:nth-child(2) { border-top-color: var(--violet); }
-    .kpi:nth-child(3) { border-top-color: var(--emerald); }
-    .kpi:nth-child(4) { border-top-color: var(--sky); }
-    .kpi:hover { transform: translateY(-2px); border-color: var(--line); box-shadow: 0 0 26px rgba(0, 245, 212, 0.16); }
-    .kpi b { display: block; font: 700 28px/1.1 var(--mono); color: #f8fafc; }
-    .kpi span { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.35} }
+
+    /* Main Terminal Hero Grid */
+    .desk {
+      display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 14px;
+      margin-top: 14px; align-items: stretch;
+    }
+    .pane {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .pane-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 9px 14px; background: var(--bg-2); border-bottom: 1px solid var(--line);
+      font-family: var(--mono); font-size: 12px;
+    }
+    .pane-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text); }
+    .sym-badge { background: rgba(245, 158, 11, 0.14); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.35); padding: 1px 7px; border-radius: 4px; font-size: 11px; }
+    .chart-modes { display: inline-flex; gap: 4px; }
+    .chart-modes button {
+      border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+      padding: 3px 9px; border-radius: 5px; font-size: 11.5px; cursor: pointer; font-family: var(--mono);
+    }
+    .chart-modes button.on { border-color: var(--bull); color: var(--bull); background: rgba(38, 166, 154, 0.12); }
+
+    /* Chart Canvas Box */
+    .chart-wrap { position: relative; height: 295px; background: #090d14; }
+    #mtChart { display: block; width: 100%; height: 100%; cursor: crosshair; }
+    .chart-hud {
+      position: absolute; left: 12px; top: 10px; pointer-events: none;
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      background: rgba(9, 13, 20, 0.78); padding: 4px 8px; border-radius: 5px; border: 1px solid var(--line);
+    }
+    .chart-hud b { color: var(--text); margin-right: 6px; }
+    .chart-foot {
+      padding: 16px 18px 18px; border-top: 1px solid var(--line); background: var(--panel);
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(23px, 2.8vw, 31px); line-height: 1.25; font-weight: 800; letter-spacing: -0.015em; }
+    h1 .hi { color: var(--bull); }
+    h1 .au { color: var(--gold); }
+    .lead { margin: 0 0 14px; color: #cbd5e1; font-size: 14.5px; line-height: 1.68; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 9px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 7px;
+      font-size: 13px; font-weight: 600; text-decoration: none;
+      border: 1px solid var(--line-hi); background: var(--panel-2); color: var(--text);
+      transition: border-color .15s, background .15s;
+    }
+    .btn:hover { border-color: var(--bull); color: #fff; }
+    .btn-bull { background: var(--bull); border-color: var(--bull); color: #041513; }
+    .btn-bull:hover { background: #2ec4b6; color: #041513; }
+
+    /* Right Market Watch Panel */
+    .mw-list { padding: 8px 12px; display: grid; gap: 7px; flex: 1; }
+    .mw-row {
+      display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center;
+      padding: 9px 11px; border-radius: 7px; background: var(--bg-2); border: 1px solid var(--line);
+      text-decoration: none; color: inherit; transition: border-color .15s, transform .15s;
+    }
+    .mw-row:hover { border-color: var(--bull); transform: translateX(2px); }
+    .mw-row b { font-family: var(--mono); font-size: 13px; color: var(--text); }
+    .mw-row small { display: block; font-size: 12px; color: var(--muted); }
+    .mw-val { text-align: right; font-family: var(--mono); }
+    .mw-val strong { display: block; font-size: 13.5px; color: var(--bull); }
+    .mw-val strong.au { color: var(--gold); }
+    .mw-val span { font-size: 10.5px; color: var(--dim); }
+    .mw-quote {
+      margin: 8px 12px 12px; padding: 10px 12px; border-left: 3px solid var(--gold);
+      background: rgba(245, 158, 11, 0.06); border-radius: 0 7px 7px 0;
+      font-size: 12.5px; color: #fde68a; line-height: 1.55;
+    }
 
     /* Sections */
-    section { margin-top: 48px; scroll-margin-top: 86px; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      color: var(--cyan); font-family: var(--mono); font-size: 11.5px;
-      letter-spacing: .16em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px;
-      text-shadow: 0 0 12px rgba(0, 245, 212, 0.35);
-    }
-    .eyebrow::before { content: ""; width: 18px; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
-    h2 { margin: 0 0 12px; font-size: 25px; font-weight: 700; letter-spacing: -0.015em; }
-    .sec-desc { color: var(--muted); font-size: 14.5px; max-width: 780px; margin: 0 0 20px; }
+    section { margin-top: 34px; scroll-margin-top: 72px; }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+    .sec-head h2 { margin: 0; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 9px; }
+    .sec-head h2::before { content: ""; width: 4px; height: 18px; background: var(--bull); border-radius: 2px; }
+    .sec-head small { color: var(--muted); font-size: 13px; }
 
-    /* AI Pipeline Flow */
-    .pipe {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px;
-      margin: 18px 0 22px;
+    /* 5-Step AI Workflow */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .step {
+      background: var(--panel); border: 1px solid var(--line); border-top: 2px solid var(--bull);
+      border-radius: 9px; padding: 14px 15px;
     }
-    .pipe-step {
-      position: relative; background: var(--panel); backdrop-filter: blur(10px);
-      border: 1px solid var(--line-soft); border-top: 2px solid var(--violet);
-      border-radius: 12px; padding: 14px 15px;
-      transition: transform .16s, border-color .16s, box-shadow .16s;
-    }
-    .pipe-step:hover { transform: translateY(-2px); border-color: var(--cyan); box-shadow: 0 0 22px rgba(0, 245, 212, 0.14); }
-    .pipe-step .num { font-family: var(--mono); font-size: 11px; color: var(--cyan); font-weight: 700; }
-    .pipe-step b { display: block; font-size: 14.5px; margin: 4px 0; color: #f8fafc; }
-    .pipe-step p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .step i { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--gold); font-weight: 700; }
+    .step b { display: block; margin: 4px 0 6px; font-size: 14.5px; color: var(--text); }
+    .step p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
 
-    /* Cards & Grids */
-    .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-    .cards-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; }
+    /* Case Studies */
+    .case-box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .case-tabs { display: flex; flex-wrap: wrap; background: var(--bg-2); border-bottom: 1px solid var(--line); }
+    .case-tab {
+      border: none; background: transparent; color: var(--muted); padding: 11px 16px;
+      font-size: 13px; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent;
+    }
+    .case-tab.on { color: var(--text); border-bottom-color: var(--gold); background: rgba(245, 158, 11, 0.06); }
+    .case-body { padding: 18px 20px; }
+    .case-pane { display: none; }
+    .case-pane.on { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, 1fr); gap: 18px; align-items: start; }
+    .case-pane h3 { margin: 0 0 8px; font-size: 17px; color: var(--text); }
+    .case-pane p { margin: 0; color: #cbd5e1; font-size: 13.8px; line-height: 1.68; }
+    .case-note {
+      background: var(--bg-2); border: 1px solid var(--line); border-left: 3px solid var(--bull);
+      border-radius: 8px; padding: 13px 15px; font-size: 13px; color: #cbd5e1;
+    }
+    .case-note b { display: block; color: var(--bull); font-family: var(--mono); font-size: 11.5px; margin-bottom: 5px; }
+
+    /* Systems Grid */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .ftab {
+      border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+      padding: 4px 12px; border-radius: 6px; font-size: 12.5px; cursor: pointer;
+    }
+    .ftab.on { background: var(--bull); border-color: var(--bull); color: #041513; font-weight: 700; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
     .card {
-      background: var(--panel); backdrop-filter: blur(12px);
-      border: 1px solid var(--line-soft); border-radius: 15px; padding: 20px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
-      transition: border-color .18s, transform .18s, box-shadow .18s;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px;
+      transition: border-color .15s;
     }
-    .card:hover { border-color: rgba(0, 245, 212, 0.48); transform: translateY(-2px); box-shadow: 0 0 28px rgba(0, 245, 212, 0.14); }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-    .card h3 { margin: 0; font-size: 16.5px; color: #f8fafc; }
+    .card:hover { border-color: var(--line-hi); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .card h3 { margin: 0; font-size: 15.5px; color: var(--text); }
     .tag {
-      font-family: var(--mono); font-size: 11px; padding: 2px 9px; border-radius: 999px;
-      border: 1px solid rgba(0, 245, 212, 0.4); color: var(--cyan); background: rgba(0, 245, 212, 0.08);
+      font-family: var(--mono); font-size: 10.5px; padding: 2px 7px; border-radius: 4px;
+      border: 1px solid rgba(38, 166, 154, 0.4); color: var(--bull); background: rgba(38, 166, 154, 0.08);
       white-space: nowrap;
     }
-    .tag.v { border-color: rgba(168, 85, 247, 0.5); color: #e9d5ff; background: rgba(168, 85, 247, 0.12); }
-    .tag.g { border-color: rgba(16, 255, 176, 0.5); color: #a7f3d0; background: rgba(16, 255, 176, 0.09); }
-    .card p { margin: 0 0 12px; color: #cbd5e1; font-size: 13.5px; }
+    .tag.au { border-color: rgba(245, 158, 11, 0.4); color: var(--gold); background: rgba(245, 158, 11, 0.08); }
+    .card p { margin: 0 0 11px; color: var(--muted); font-size: 13.5px; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      font-family: var(--mono); font-size: 11px; color: #cbd5e1;
-      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--line-soft);
-      padding: 2px 8px; border-radius: 6px;
-    }
-    .repo-link {
-      display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
-      color: var(--cyan); text-decoration: none; font-family: var(--mono); font-size: 12px; font-weight: 600;
-    }
+    .chip { font-family: var(--mono); font-size: 11px; color: #cbd5e1; background: var(--bg-2); border: 1px solid var(--line); padding: 2px 8px; border-radius: 5px; }
+    .repo-link { display: inline-block; margin-top: 10px; color: var(--blue); font-family: var(--mono); font-size: 12px; text-decoration: none; }
     .repo-link:hover { text-decoration: underline; }
 
-    /* Case Studies Interactive Panel */
-    .case-shell {
-      background: var(--panel-strong); border: 1px solid rgba(0, 245, 212, 0.32);
-      border-radius: 16px; padding: 22px;
-      box-shadow: 0 0 36px rgba(0, 245, 212, 0.08);
-    }
-    .case-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .case-tab {
-      padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      border: 1px solid var(--line-soft); background: rgba(15, 23, 42, 0.7); color: var(--muted); cursor: pointer;
-      transition: all .15s;
-    }
-    .case-tab.on {
-      border-color: var(--cyan); color: #02050b;
-      background: linear-gradient(135deg, var(--cyan), #38bdf8);
-      box-shadow: 0 0 18px rgba(0, 245, 212, 0.3);
-    }
-    .case-pane { display: none; }
-    .case-pane.on { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(240px, 1fr); gap: 20px; align-items: start; }
-    .case-pane h3 { margin: 0 0 8px; font-size: 19px; color: #f8fafc; }
-    .case-pane p { margin: 0 0 10px; color: #cbd5e1; font-size: 13.8px; }
-    .case-box {
-      background: rgba(2, 5, 11, 0.78); border: 1px solid var(--line-soft); border-left: 3px solid var(--cyan);
-      border-radius: 10px; padding: 14px 16px; font-family: var(--mono); font-size: 12px; color: #cbd5e1;
-    }
-    .case-box b { display: block; color: var(--cyan); margin-bottom: 6px; }
-
     /* Timeline */
-    .tl { display: grid; gap: 12px; border-left: 2px solid rgba(0, 245, 212, 0.38); padding-left: 18px; margin-left: 6px; }
-    .tl-item {
-      position: relative; background: var(--panel); border: 1px solid var(--line-soft);
-      border-radius: 12px; padding: 14px 18px;
-    }
-    .tl-item::before {
-      content: ""; position: absolute; left: -25px; top: 18px; width: 10px; height: 10px;
-      border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan);
-    }
-    .tl-item .when { font-family: var(--mono); font-size: 12px; color: var(--cyan); font-weight: 700; }
-    .tl-item b { display: block; margin: 2px 0 4px; font-size: 15px; color: #f8fafc; }
-    .tl-item p { margin: 0; color: var(--muted); font-size: 13px; }
+    .tl { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .tl-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 15px 16px; }
+    .tl-card .when { font-family: var(--mono); font-size: 12px; color: var(--gold); font-weight: 700; }
+    .tl-card b { display: block; margin: 4px 0 6px; font-size: 14.5px; color: var(--text); }
+    .tl-card p { margin: 0; font-size: 13px; color: var(--muted); }
 
-    /* Filter tabs */
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .tab {
-      padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-family: var(--mono);
-      border: 1px solid var(--line-soft); background: var(--panel); color: var(--muted); cursor: pointer;
+    .privacy-note {
+      margin-top: 26px; padding: 11px 15px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--bg-2); color: var(--muted); font-size: 12.5px;
     }
-    .tab.on { border-color: var(--cyan); color: #02050b; background: var(--cyan); font-weight: 700; box-shadow: 0 0 14px rgba(0, 245, 212, 0.35); }
 
     footer {
-      margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line-soft);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      color: var(--dim); font-size: 12.5px; font-family: var(--mono);
+      margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      color: var(--dim); font-size: 12px; font-family: var(--mono);
     }
-    footer a { color: var(--cyan); text-decoration: none; }
+    footer a { color: var(--blue); text-decoration: none; }
 
-    @media (max-width: 860px) {
-      .hero, .case-pane.on { grid-template-columns: 1fr; }
-      .hero { padding-top: 28px; }
-      .cards-2 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 900px) { .desk, .case-pane.on { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } .chart-wrap { height: 235px; } }
     @media print {
-      #fxCanvas, .topbar, .cta-row, .tabs, .case-tabs { display: none !important; }
+      .mt-bar, .tape, .chart-wrap, .cta-row, .filter-bar, .case-tabs { display: none !important; }
       body { background: #fff !important; color: #111 !important; }
-      .grid-bg { background: none !important; }
-      .card, .kpi, .tl-item, .term, .case-shell, .pipe-step { background: #fff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; color: #111 !important; }
-      h1 .grad { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
-      .card p, .sec-desc, .tl-item p, .kpi span, .hero-sub, .case-pane p { color: #334155 !important; }
-      .case-pane { display: block !important; margin-bottom: 14px; }
+      .pane, .card, .step, .tl-card, .case-box, .mw-row { background: #fff !important; border: 1px solid #cbd5e1 !important; color: #111 !important; }
+      .lead, .card p, .step p, .tl-card p, .case-pane p { color: #334155 !important; }
+      .case-pane { display: block !important; margin-bottom: 12px; }
     }
   </style>
 </head>
 <body>
-<canvas id="fxCanvas" aria-hidden="true"></canvas>
-<div class="grid-bg">
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="#top">
-        <div class="logo">DM</div>
-        <div class="brand-txt">
-          <b>Septoff21 · DM</b>
-          <small>AI-NATIVE ARCHITECT // QUANT SYSTEMS</small>
-        </div>
-      </a>
-      <nav class="nav-links">
-        <a href="#ai-craft" data-i18n="nav_ai">AI Craft</a>
-        <a href="#cases" data-i18n="nav_cases">Case Studies</a>
-        <a href="#systems" data-i18n="nav_sys">Systems</a>
-        <a href="#timeline" data-i18n="nav_tl">Timeline</a>
-        <button class="pill-btn" id="langBtn" type="button">EN / 中文</button>
-        <button class="pill-btn sec" onclick="window.print()" type="button" data-i18n="btn_print">Print / PDF</button>
-      </nav>
-    </header>
+  <header class="mt-bar">
+    <a class="brand" href="#top">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="7" y1="3" x2="7" y2="21" stroke="#26a69a" stroke-width="2"/>
+          <rect x="4.5" y="7" width="5" height="9" rx="1" fill="#26a69a"/>
+          <line x1="17" y1="4" x2="17" y2="20" stroke="#ef5350" stroke-width="2"/>
+          <rect x="14.5" y="8" width="5" height="7" rx="1" fill="#ef5350"/>
+        </svg>
+      </div>
+      <div class="brand-txt">
+        <b>DM · Septoff21</b>
+        <small>MT5 QUANT FACTORY // AI ARCHITECT</small>
+      </div>
+    </a>
 
-    <main id="top">
-      <section class="hero">
-        <div>
-          <div class="status-line"><span class="dot"></span><span data-i18n="status">NODE SEPTOFF21 ONLINE · INDEPENDENT BUILDER · NEGATIVE-ENTROPY PROTOCOL</span></div>
-          <h1>
-            <span data-i18n="hero_1">Not a Traditional Coder —</span><br/>
-            <span class="grad" data-i18n="hero_2">Engineering Self-Verifying AI &amp; Quant Systems</span>
-          </h1>
-          <p class="hero-sub" data-i18n="hero_sub">
-            I go deep on how AI builds, verifies, and fails. Independently architecting 24/7 MT5 strategy factories, tick-level backtesters, and multi-agent operating systems governed by separation of duties and anti-overfitting discipline.
+    <nav class="nav-links">
+      <a href="#ai-way" data-i18n="nav_ai">我怎么用 AI</a>
+      <a href="#cases" data-i18n="nav_cases">真实案例</a>
+      <a href="#systems" data-i18n="nav_sys">系统总览</a>
+      <a href="#timeline" data-i18n="nav_tl">时间线</a>
+      <div class="lang-seg" role="group" aria-label="Language">
+        <button id="btnZh" class="on" type="button">中文</button>
+        <button id="btnEn" type="button">EN</button>
+      </div>
+      <button class="btn-sm" onclick="window.print()" type="button" data-i18n="btn_pdf">导出 PDF</button>
+    </nav>
+  </header>
+
+  <div class="wrap" id="top">
+    <div class="tape">
+      <span><i class="dot-live"></i><b data-i18n="tp_status">个人实验室在线</b></span>
+      <span>XAUUSD · FX · INDICES: <b class="au">33 Markets</b></span>
+      <span>DM-AlgoLab: <b class="up">114.7M Ticks · 0 Error</b></span>
+      <span>EA-LAB: <b>278 MQL5 EAs</b></span>
+      <span>DM-MT: <b class="up">13 Gates + Null Control</b></span>
+    </div>
+
+    <div class="desk">
+      <!-- Left: Interactive Candlestick + Equity Chart + Intro -->
+      <div class="pane">
+        <div class="pane-head">
+          <div class="pane-title">
+            <span class="sym-badge">XAUUSD · H4</span>
+            <span data-i18n="chart_title">量化终端视图 · 仅演示结构，不暴露实盘策略</span>
+          </div>
+          <div class="chart-modes">
+            <button id="mCandle" class="on" type="button" data-i18n="m_candle">K线 + 信号结构</button>
+            <button id="mCurve" type="button" data-i18n="m_curve">真策略 vs 随机瞎蒙</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="mtChart"></canvas>
+          <div class="chart-hud" id="chartHud">Hover chart to inspect bars / 移动鼠标查看 K 线</div>
+        </div>
+        <div class="chart-foot">
+          <h1 data-i18n="hero_h1">我不是传统码农，我专门<span class="hi">深度驾驭 AI</span> 造量化系统、并<span class="au">防 AI 糊弄人</span></h1>
+          <p class="lead" data-i18n="hero_lead">
+            我是 DM（Septoff21），独立全栈建造者。平时天天在做的事，就是把想法交给 AI 落地成 MT5 策略工厂、Tick 级回测引擎和自动化工具——但我绝不盲信 AI 或漂亮曲线，每一套系统都必须经过反偷看、真账核对，还要跟随机瞎蒙对比。
           </p>
-          <div class="quote-box" data-i18n="quote">
-            "If the universe is an experiment, AI is the device built to preserve experimental precision (negative entropy), while abstract humans keep pouring unknown reagents into the flask."
-          </div>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://github.com/Septoff21" target="_blank" rel="noopener">GitHub @Septoff21 ↗</a>
-            <a class="btn" href="https://github.com/Septoff21/ai-engineering-doctrine" target="_blank" rel="noopener" data-i18n="cta_doc">AI Doctrine Repo ↗</a>
-            <a class="btn" href="https://github.com/Septoff21/quant-null-bench" target="_blank" rel="noopener" data-i18n="cta_bench">Quant Null Bench ↗</a>
+            <a class="btn btn-bull" href="https://github.com/Septoff21" target="_blank" rel="noopener">GitHub @Septoff21 ↗</a>
+            <a class="btn" href="https://github.com/Septoff21/ai-engineering-doctrine" target="_blank" rel="noopener" data-i18n="cta_doc">AI 工程防坑规范 ↗</a>
+            <a class="btn" href="https://github.com/Septoff21/quant-null-bench" target="_blank" rel="noopener" data-i18n="cta_bench">回测防自欺小工具 ↗</a>
           </div>
         </div>
-
-        <aside class="term">
-          <div class="term-head">
-            <i></i><i></i><i></i>
-            <span>observer@septoff21:~</span>
-          </div>
-          <div class="term-body">
-            <div><span class="k">$ profile</span> <span class="v">--mode ai-native</span></div>
-            <div><span class="k">edge:</span> <span class="v">"Depth in AI orchestration, auditing &amp; null control"</span></div>
-            <div style="margin-top:8px"><span class="k">$ cat</span> <span class="p">verification_rules.yaml</span></div>
-            <div><span class="k">separation:</span> <span class="v">"Builder never grades its own code"</span></div>
-            <div><span class="k">backtests:</span> <span class="v">"Per-trade R, 5 cost tiers, zero look-ahead"</span></div>
-            <div><span class="k">holdout:</span> <span class="v">"SHA-256 ledgered; opened ONCE"</span></div>
-            <div><span class="k">doctrine:</span> <span class="g">"Optimized != Validated — show losses as-is"</span></div>
-            <div style="margin-top:8px"><span class="k">$ public_artifacts</span></div>
-            <div><span class="g">✓</span> ai-engineering-doctrine · quant-null-bench</div>
-          </div>
-        </aside>
-      </section>
-
-      <div class="kpis">
-        <div class="kpi"><b>70+</b><span data-i18n="kpi_1">Owned &amp; mirrored repositories spanning Quant, MQL5 &amp; AI infra</span></div>
-        <div class="kpi"><b>114.7M</b><span data-i18n="kpi_2">Real XAUUSD ticks reconciled at 0.00 P&amp;L drift</span></div>
-        <div class="kpi"><b>278</b><span data-i18n="kpi_3">MQL5 Expert Advisors catalogued &amp; audited under 16 rules</span></div>
-        <div class="kpi"><b>13 Gates</b><span data-i18n="kpi_4">S0–S10 strict per-trade gates + random-entry null control</span></div>
       </div>
 
-      <section id="ai-craft">
-        <div class="eyebrow" data-i18n="ey_ai">DEEP AI PRACTICE</div>
-        <h2 data-i18n="h_ai">How I Direct AI Without Letting AI Fool Me</h2>
-        <p class="sec-desc" data-i18n="desc_ai">
-          Using AI superficially means accepting whatever compiles. Going deep means designing an architecture where AI cannot mark its own homework, leak secrets, or fabricate confidence.
-        </p>
-        <div class="pipe">
-          <div class="pipe-step">
-            <span class="num">01 / INTENT</span>
-            <b data-i18n="pp1_t">Hard Constraints</b>
-            <p data-i18n="pp1_p">Fixed rules &amp; cost assumptions written before looking at outcomes.</p>
-          </div>
-          <div class="pipe-step">
-            <span class="num">02 / SPEC</span>
-            <b data-i18n="pp2_t">Declarative DSL</b>
-            <p data-i18n="pp2_p">Strategies live as parsed JSON/DSL — never raw executed LLM code.</p>
-          </div>
-          <div class="pipe-step">
-            <span class="num">03 / BUILD</span>
-            <b data-i18n="pp3_t">Agent Execution</b>
-            <p data-i18n="pp3_p">Claude / Gemini agents implement scoped diffs with automated tests.</p>
-          </div>
-          <div class="pipe-step">
-            <span class="num">04 / GATE</span>
-            <b data-i18n="pp4_t">Mechanical Hooks</b>
-            <p data-i18n="pp4_p">Pre-commit scripts block secret leaks, hand-edited reports, and failing tests.</p>
-          </div>
-          <div class="pipe-step">
-            <span class="num">05 / GRADE</span>
-            <b data-i18n="pp5_t">Independent Audit</b>
-            <p data-i18n="pp5_p">A fresh agent session grades the diff against evidence &amp; null controls.</p>
-          </div>
+      <!-- Right: MT5 Market Watch Style Summary -->
+      <aside class="pane">
+        <div class="pane-head">
+          <div class="pane-title" data-i18n="mw_title">系统观察表 · Market Watch</div>
+          <span style="color:var(--bull);font-size:11px">● LIVE ARCH</span>
         </div>
-      </section>
+        <div class="mw-list">
+          <a class="mw-row" href="#systems">
+            <div><b>DM-MT</b><small data-i18n="mw1">MT5 自动做策略与判定工厂</small></div>
+            <div class="mw-val"><strong class="au">33 品种</strong><span>13 Gates</span></div>
+          </a>
+          <a class="mw-row" href="#systems">
+            <div><b>DM-AlgoLab</b><small data-i18n="mw2">自研 Tick 级回测引擎</small></div>
+            <div class="mw-val"><strong>1.14 亿</strong><span>0 误差对账</span></div>
+          </a>
+          <a class="mw-row" href="#systems">
+            <div><b>EA-LAB</b><small data-i18n="mw3">MQL5 EA 字典库与审计规则</small></div>
+            <div class="mw-val"><strong>278 套</strong><span>16 条铁律</span></div>
+          </a>
+          <a class="mw-row" href="#systems">
+            <div><b>Agent OS</b><small data-i18n="mw4">个人 AI 记忆、日报与自动备份</small></div>
+            <div class="mw-val"><strong class="au">24/7</strong><span>自动巡检</span></div>
+          </a>
+          <a class="mw-row" href="#systems">
+            <div><b>System-AI</b><small data-i18n="mw5">本地离线桌面语音 AI 助手</small></div>
+            <div class="mw-val"><strong>Local</strong><span>Gemma + HUD</span></div>
+          </a>
+        </div>
+        <div class="mw-quote" data-i18n="quote">
+          「如果宇宙是一场实验，AI 是用来维持实验精准度的设备（减熵），而人类是往试管里加未知试剂的疯狂科学家（增熵）。」
+        </div>
+      </aside>
+    </div>
 
-      <section id="cases">
-        <div class="eyebrow" data-i18n="ey_cases">VERIFIED CASE STUDIES</div>
-        <h2 data-i18n="h_cases">Real Audits Where Rigor Beat Hype</h2>
-        <div class="case-shell">
-          <div class="case-tabs">
-            <button class="case-tab on" data-case="c1" type="button" data-i18n="ct1">01 · Catching My Own Look-Ahead Leak</button>
-            <button class="case-tab" data-case="c2" type="button" data-i18n="ct2">02 · 34/34 Indicator Triangulation</button>
-            <button class="case-tab" data-case="c3" type="button" data-i18n="ct3">03 · Debunking "91% Win Rate" Luck</button>
-          </div>
+    <!-- Section 1: Deep AI Workflow -->
+    <section id="ai-way">
+      <div class="sec-head">
+        <h2 data-i18n="h_ai">我怎么用 AI 干活（深究，不盲信）</h2>
+        <small data-i18n="sub_ai">写代码的 AI 绝不能自己给自己批作业</small>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <i>STEP 01</i>
+          <b data-i18n="s1_t">先把规矩写死</b>
+          <p data-i18n="s1_p">在跑任何回测或写功能之前，先把成本、止损、过关标准定死，结果不好也绝不事后改口。</p>
+        </div>
+        <div class="step">
+          <i>STEP 02</i>
+          <b data-i18n="s2_t">不直接跑 AI 乱写的策略</b>
+          <p data-i18n="s2_p">策略只用固定格式（配方/JSON）拼装，由程序统一解析运行，避免 AI 写出隐蔽漏洞。</p>
+        </div>
+        <div class="step">
+          <i>STEP 03</i>
+          <b data-i18n="s3_t">让 AI 按边界写代码</b>
+          <p data-i18n="s3_p">把大系统拆成小任务，让 AI 只改指定模块，并把单元测试一起补齐。</p>
+        </div>
+        <div class="step">
+          <i>STEP 04</i>
+          <b data-i18n="s4_t">提交前自动安检</b>
+          <p data-i18n="s4_p">每次提交自动拦住密码密钥、假数据、手改报告和没跑过的测试，谁都绕不过。</p>
+        </div>
+        <div class="step">
+          <i>STEP 05</i>
+          <b data-i18n="s5_t">换另一个 AI 来复查</b>
+          <p data-i18n="s5_p">另外开一个全新对话的 AI 只看改动和真实运行日志，专门负责挑刺和打假。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Case Studies -->
+    <section id="cases">
+      <div class="sec-head">
+        <h2 data-i18n="h_cases">真实踩坑与打假案例</h2>
+        <small data-i18n="sub_cases">不看曲线有多漂亮，先查有没有作弊或纯属运气</small>
+      </div>
+      <div class="case-box">
+        <div class="case-tabs">
+          <button class="case-tab on" data-case="c1" type="button" data-i18n="ct1">01 · 抓出自己代码偷看未来 K 线</button>
+          <button class="case-tab" data-case="c2" type="button" data-i18n="ct2">02 · 34 项指标全部对到一模一样</button>
+          <button class="case-tab" data-case="c3" type="button" data-i18n="ct3">03 · 拆穿“91% 胜率”的黑盒 EA</button>
+        </div>
+        <div class="case-body">
           <div class="case-pane on" id="case-c1">
             <div>
-              <h3 data-i18n="c1_h">Audited an ORB Strategy and Overturned My Own Positive Result</h3>
-              <p data-i18n="c1_p">When an Opening Range Breakout backtest looked unusually smooth, instead of shipping it, I ran causal invariance audits—mutating future bars and checking whether earlier signals stayed unchanged. It caught a subtle forward-bar alignment leak before any live capital was risked.</p>
+              <h3 data-i18n="c1_h">回测曲线好得不正常？我亲手推翻了自己的结果</h3>
+              <p data-i18n="c1_p">一次做开盘区间突破研究时，回测结果非常漂亮。我没有直接拿去用，而是故意改动后面还没发生的 K 线数据，结果发现前面的信号跟着变了——当场抓出索引对齐错误导致“偷看了未来数据”。</p>
             </div>
-            <div class="case-box">
-              <b data-i18n="c1_b">MECHANICAL FIX</b>
-              <span data-i18n="c1_m">Shifted-bar canary test became mandatory before any research conclusion; reproduced openly in quant-null-bench.</span>
+            <div class="case-note">
+              <b data-i18n="c1_b">后来立下的铁律</b>
+              <span data-i18n="c1_m">所有策略信号必须先过“改动未来 K 线、前面信号绝不能变”的检查（已把通用检查脚本放到开源小工具 quant-null-bench）。</span>
             </div>
           </div>
           <div class="case-pane" id="case-c2">
             <div>
-              <h3 data-i18n="c2_h">4H PSAR Verified 34/34 Across TA-Lib, MQL5 Source &amp; Hand Math</h3>
-              <p data-i18n="c2_p">Subtle Parabolic SAR initialization differences across libraries silently corrupt backtests. I verified 34 independent checkpoints across TA-Lib, ported MT5 source logic, and step-by-step manual math until all three matched bar-for-bar.</p>
+              <h3 data-i18n="c2_h">4H PSAR：Python 库、MT5 源码、手算三方 34 项全对齐</h3>
+              <p data-i18n="c2_p">不同软件算同一个技术指标，经常在第一根和反转位置有细微差别，回测一多就会差很远。我把 Python 指标库、MT5 原版逻辑和手算一步步核对 34 个检查点，直到完全 0 误差。</p>
             </div>
-            <div class="case-box">
-              <b data-i18n="c2_b">VERIFICATION PROOF</b>
-              <span data-i18n="c2_m">34/34 parity across Python, MQL5, and hand calculation + bilingual interactive TP/RR inspection boards.</span>
+            <div class="case-note">
+              <b data-i18n="c2_b">工程收获</b>
+              <span data-i18n="c2_m">34/34 校验通过后再配合双语看板做研究，确保回测里算出来的信号跟实盘 MT5 一模一样。</span>
             </div>
           </div>
           <div class="case-pane" id="case-c3">
             <div>
-              <h3 data-i18n="c3_h">Decoded a Commercial Black-Box EA ("91% Win Rate" = +1.6σ Luck)</h3>
-              <p data-i18n="c3_p">Reverse-engineered a third-party black-box EA into transparent entry/exit mechanics and compared its distribution against random-entry stand-ins. Proved the 91% win rate came from wide stops / tight targets (+1.6σ ordinary variance), not real entry alpha.</p>
+              <h3 data-i18n="c3_h">逆向市面上吹得很神的“91% 胜率黑盒 EA”</h3>
+              <p data-i18n="c3_p">把一个外部黑盒 EA 拆解还原逻辑后发现：它只是止损放很大、止盈拿很小，换算下来跟随机瞎蒙下单差不多（+1.6σ 普通波动），根本不是什么神策略。</p>
             </div>
-            <div class="case-box">
-              <b data-i18n="c3_b">CORE PRINCIPLE</b>
-              <span data-i18n="c3_m">Every DM-MT batch is now benchmarked against random-entry stand-ins; if luck explains it, the public showcase states it plainly.</span>
+            <div class="case-note">
+              <b data-i18n="c3_b">核心做法</b>
+              <span data-i18n="c3_m">现在我的 DM-MT 每一批策略都要跟“随机进场替身”同规则对比，没明显打赢运气就绝不上线。</span>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="systems">
-        <div class="eyebrow" data-i18n="ey_sys">PUBLIC &amp; OWNED SYSTEMS</div>
-        <h2 data-i18n="h_sys">Flagship Architecture &amp; Open Tooling</h2>
-        <div class="tabs">
-          <button class="tab on" data-filter="all" type="button" data-i18n="f_all">All</button>
-          <button class="tab" data-filter="public" type="button" data-i18n="f_pub">Open on GitHub</button>
-          <button class="tab" data-filter="quant" type="button" data-i18n="f_quant">Quant &amp; MT5</button>
-          <button class="tab" data-filter="ai" type="button" data-i18n="f_ai">AI Agent OS</button>
-        </div>
-        <div class="cards-2" id="sysGrid">
-          <article class="card" data-cat="public ai">
-            <div class="card-top"><h3>AI Engineering Doctrine</h3><span class="tag g">PUBLIC REPO</span></div>
-            <p data-i18n="s_aidoc">Open playbook &amp; zero-dependency pre-commit guardrail implementing separation of duties ("Builder never grades itself"), 20-point evidence-first audit checklist, and secret/artifact gates.</p>
-            <div class="chips"><span class="chip">Python</span><span class="chip">Git Hooks</span><span class="chip">Audit Checklist</span></div>
-            <a class="repo-link" href="https://github.com/Septoff21/ai-engineering-doctrine" target="_blank" rel="noopener">Septoff21/ai-engineering-doctrine ↗</a>
-          </article>
-          <article class="card" data-cat="public quant">
-            <div class="card-top"><h3>Quant Null Bench</h3><span class="tag g">PUBLIC REPO</span></div>
-            <p data-i18n="s_null">Runnable Python sanity-check toolkit for strategy evaluation: random-entry null hypothesis p-values, shifted-bar look-ahead canary checks, and SHA-256 one-shot holdout locks.</p>
-            <div class="chips"><span class="chip">Python</span><span class="chip">Pytest</span><span class="chip">Null Control</span><span class="chip">Anti-Leakage</span></div>
-            <a class="repo-link" href="https://github.com/Septoff21/quant-null-bench" target="_blank" rel="noopener">Septoff21/quant-null-bench ↗</a>
-          </article>
-          <article class="card" data-cat="quant">
-            <div class="card-top"><h3>DM-MT · MT5 Strategy Factory</h3><span class="tag">FLAGSHIP · 2026.11–12</span></div>
-            <p data-i18n="s_dmmt">24/7 autonomous FX, Gold, Silver &amp; Index strategy factory across 33 symbols. 23 base events + DSL factor voting, 13 gates, 4 MT5 demo forward lines, weekly trade review &amp; zero-leak Neon showcase.</p>
-            <div class="chips"><span class="chip">Python 3.12</span><span class="chip">FastAPI</span><span class="chip">Vue 3</span><span class="chip">SQLite Hash Ledger</span><span class="chip">MT5 API</span></div>
-          </article>
-          <article class="card" data-cat="quant">
-            <div class="card-top"><h3>DM-AlgoLab &amp; EA-LAB</h3><span class="tag">114.7M TICKS · 278 EAs</span></div>
-            <p data-i18n="s_algolab">Custom tick-level backtest lab (114.7M XAUUSD ticks, 0.00 P&amp;L error, 43-gene registry) paired with a 278-EA MQL5 dictionary, 16 validation rules, and 65-item human-AI audit standard.</p>
-            <div class="chips"><span class="chip">MQL5</span><span class="chip">C++ DLL</span><span class="chip">Parquet</span><span class="chip">Tick Simulation</span></div>
-          </article>
-          <article class="card" data-cat="ai">
-            <div class="card-top"><h3>DmClaudePA &amp; OpenClaw Agent OS</h3><span class="tag v">AGENT INFRA</span></div>
-            <p data-i18n="s_pa">Personal AI operating system unifying Obsidian knowledge graph (395-entry path dictionary, 60+ project cards), startup freshness hooks, daily briefings, and automated GitHub backups.</p>
-            <div class="chips"><span class="chip">Claude Code</span><span class="chip">OpenClaw</span><span class="chip">Obsidian</span><span class="chip">systemd / Cron</span></div>
-          </article>
-          <article class="card" data-cat="ai">
-            <div class="card-top"><h3>System-AI (JARVIS HUD) &amp; Titan Brain</h3><span class="tag v">LOCAL AI</span></div>
-            <p data-i18n="s_sysai">Transparent JARVIS-style desktop HUD powered by Gemma 4 + Ollama + Electron with voice interaction, multi-LLM probing (`model-probe`), and automated Playwright pipelines.</p>
-            <div class="chips"><span class="chip">Electron</span><span class="chip">Ollama / Gemma 4</span><span class="chip">TypeScript</span><span class="chip">Playwright</span></div>
-          </article>
-        </div>
-      </section>
+    <!-- Section 3: Systems -->
+    <section id="systems">
+      <div class="sec-head">
+        <h2 data-i18n="h_sys">我亲手搭起来的代表系统</h2>
+        <small data-i18n="sub_sys">开源仓只放通用工程方法，核心策略与实盘规则全私有</small>
+      </div>
+      <div class="filter-bar">
+        <button class="ftab on" data-filter="all" type="button" data-i18n="f_all">全部</button>
+        <button class="ftab" data-filter="public" type="button" data-i18n="f_pub">GitHub 已开源</button>
+        <button class="ftab" data-filter="quant" type="button" data-i18n="f_quant">量化 &amp; MT5</button>
+        <button class="ftab" data-filter="ai" type="button" data-i18n="f_ai">AI 自动化中枢</button>
+      </div>
+      <div class="cards" id="sysGrid">
+        <article class="card" data-cat="quant">
+          <div class="card-top"><h3>DM-MT · MT5 策略工厂</h3><span class="tag au">主力系统 · PRIVATE</span></div>
+          <p data-i18n="s_dmmt">面向外汇、黄金、白银和股指 33 个品种的 24 小时研究工厂：自动拼策略、按真实五档成本算账、13 道闸门淘汰、锁死一年样本外只看一次，并接了 4 个 MT5 模拟户自动下单跟踪和每周逐笔复盘。</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Vue 3</span><span class="chip">MT5</span><span class="chip">SQLite</span></div>
+        </article>
+        <article class="card" data-cat="quant">
+          <div class="card-top"><h3>DM-AlgoLab &amp; EA-LAB</h3><span class="tag au">核心基建 · PRIVATE</span></div>
+          <p data-i18n="s_algolab">不信黑盒软件自己写的 Tick 级回测引擎（跑通 1.147 亿条黄金 Tick、盈亏自检 0 误差），加上 278 个 MQL5 EA 的统一档案库和 16 条严格风控审计规则。</p>
+          <div class="chips"><span class="chip">MQL5</span><span class="chip">C++ DLL</span><span class="chip">Tick 回测</span><span class="chip">Parquet</span></div>
+        </article>
+        <article class="card" data-cat="ai">
+          <div class="card-top"><h3>DmClaudePA &amp; OpenClaw 自动化</h3><span class="tag">AGENT OS · PRIVATE</span></div>
+          <p data-i18n="s_pa">把个人知识库（Obsidian）、每日早报、研究提醒、多台机器备份和 AI 工作规矩串成一套自动化系统，让 AI 每次开工先自动检查状态再干活。</p>
+          <div class="chips"><span class="chip">Claude Code</span><span class="chip">OpenClaw</span><span class="chip">Obsidian</span><span class="chip">Cron</span></div>
+        </article>
+        <article class="card" data-cat="ai">
+          <div class="card-top"><h3>System-AI (本地桌面 HUD)</h3><span class="tag">LOCAL AI · PRIVATE</span></div>
+          <p data-i18n="s_sysai">用本地开源大模型（Gemma 4 + Ollama）+ Electron 做的透明桌面语音助手，完全离线运行；同时配合多模型横评脚本测试不同 AI 的真实能力。</p>
+          <div class="chips"><span class="chip">Electron</span><span class="chip">Ollama</span><span class="chip">TypeScript</span><span class="chip">Python</span></div>
+        </article>
+        <article class="card" data-cat="public ai">
+          <div class="card-top"><h3>AI Engineering Doctrine</h3><span class="tag">开源工具 · PUBLIC</span></div>
+          <p data-i18n="s_aidoc">把“写代码的 AI 不许自己批作业”做成开源规范：包含 20 项证据审计清单和零依赖的提交前安检脚本，自动拦住密钥和违规文件。</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Git Hooks</span><span class="chip">Audit Checklist</span></div>
+          <a class="repo-link" href="https://github.com/Septoff21/ai-engineering-doctrine" target="_blank" rel="noopener">github.com/Septoff21/ai-engineering-doctrine ↗</a>
+        </article>
+        <article class="card" data-cat="public quant">
+          <div class="card-top"><h3>Quant Null Bench</h3><span class="tag">开源工具 · PUBLIC</span></div>
+          <p data-i18n="s_null">可运行的回测防自欺开源小工具：随机进场对照检验、未来数据偷看金丝雀测试、以及防重复打开样本外数据的锁账本演示。</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Pytest</span><span class="chip">防偷看</span><span class="chip">对照检验</span></div>
+          <a class="repo-link" href="https://github.com/Septoff21/quant-null-bench" target="_blank" rel="noopener">github.com/Septoff21/quant-null-bench ↗</a>
+        </article>
+      </div>
+    </section>
 
-      <section id="timeline">
-        <div class="eyebrow" data-i18n="ey_tl">EVOLUTION</div>
-        <h2 data-i18n="h_tl">Build Trajectory (2025.08 → 2026.12)</h2>
-        <div class="tl">
-          <div class="tl-item">
-            <div class="when">2026.11 — 2026.12</div>
-            <b data-i18n="t1_t">DM-MT Strategy Factory, Factor Ecosystem &amp; Open Tooling</b>
-            <p data-i18n="t1_p">Shipped declarative JSON/DSL strategy factory, 13-gate judge, random-entry null tests, 4 MT5 demo forward lines, weekly trade-review engine, Neon showcase, plus open-sourced `ai-engineering-doctrine` &amp; `quant-null-bench`.</p>
-          </div>
-          <div class="tl-item">
-            <div class="when">2026.08 — 2026.10</div>
-            <b data-i18n="t2_t">Self-Built Engines, Look-Ahead Audits &amp; EA Standards</b>
-            <p data-i18n="t2_p">Built DM-AlgoLab (114.7M ticks), verified 4H PSAR 34/34, caught own ORB look-ahead leakage in audit, debunked black-box EAs (+1.6σ luck), and authored EA-AI-Dev-Standard v3.</p>
-          </div>
-          <div class="tl-item">
-            <div class="when">2026.03 — 2026.07</div>
-            <b data-i18n="t3_t">AI Agent Operating System &amp; Multi-Market Execution</b>
-            <p data-i18n="t3_p">Built DmClaudePA knowledge &amp; automation vault (1,000+ commits in 63 days), US-equity moomoo momentum system, Gold signal pipelines, and local System-AI JARVIS HUD.</p>
-          </div>
-          <div class="tl-item">
-            <div class="when">2025.08 — 2026.02</div>
-            <b data-i18n="t4_t">Full-Stack Web &amp; AI-Native Transition</b>
-            <p data-i18n="t4_p">Shipped TypeScript/React/Node/Laravel trading CRMs, chatflow automation, and scraping pipelines before transitioning fully into deep AI-directed systems engineering.</p>
-          </div>
+    <!-- Section 4: Timeline -->
+    <section id="timeline">
+      <div class="sec-head">
+        <h2 data-i18n="h_tl">一路走来的演进</h2>
+        <small>2025.08 → 2026.12</small>
+      </div>
+      <div class="tl">
+        <div class="tl-card">
+          <div class="when">2026.11 — 2026.12</div>
+          <b data-i18n="t1_t">DM-MT 策略工厂 + 开源工程工具</b>
+          <p data-i18n="t1_p">跑通 33 品种自动化研究、13 道闸门、随机对照、4 户 MT5 模拟前向与每周逐笔复盘，并整理出开源的 AI 防坑与回测检验工具。</p>
         </div>
-      </section>
-    </main>
+        <div class="tl-card">
+          <div class="when">2026.08 — 2026.10</div>
+          <b data-i18n="t2_t">自研 Tick 引擎 + 打假与审计规范</b>
+          <p data-i18n="t2_p">做出 1.14 亿 Tick 的 DM-AlgoLab，抓出 ORB 未来泄漏、核对 4H PSAR 34 项指标、拆解黑盒 EA 并写成 EA-AI 开发规范。</p>
+        </div>
+        <div class="tl-card">
+          <div class="when">2026.03 — 2026.07</div>
+          <b data-i18n="t3_t">AI 自动化工作台 + 多市场联动</b>
+          <p data-i18n="t3_p">搭起个人 AI 记忆与日报中枢（两个月 1000+ 次提交），接入美股 MooMoo、黄金信号线与本地 JARVIS 桌面助手。</p>
+        </div>
+        <div class="tl-card">
+          <div class="when">2025.08 — 2026.02</div>
+          <b data-i18n="t4_t">全栈网站开发 → 深度 AI 研发转型</b>
+          <p data-i18n="t4_p">做过 TypeScript / React / Laravel 交易后台和自动化工具，随后把全部重心转向深度指挥 AI 造复杂系统。</p>
+        </div>
+      </div>
+
+      <div class="privacy-note" data-i18n="priv">
+        🔒 说明：本页和公开仓库仅展示我的工程思路、系统架构和通用检验工具；所有具体交易策略规则、因子参数与实盘研究细节均严格保密。
+      </div>
+    </section>
 
     <footer>
-      <span>SEPTOFF21 // NEGATIVE-ENTROPY PROTOCOL ACTIVE</span>
+      <span>DM (SEPTOFF21) · QUANT &amp; AI TERMINAL</span>
       <span><a href="https://github.com/Septoff21" target="_blank" rel="noopener">github.com/Septoff21</a> · <a href="https://github.com/Septoff21/ai-engineering-doctrine" target="_blank" rel="noopener">AI Doctrine</a> · <a href="https://github.com/Septoff21/quant-null-bench" target="_blank" rel="noopener">Null Bench</a></span>
     </footer>
   </div>
-</div>
 
 <script>
 (function () {
-  // Subtle Neon constellation canvas (respects prefers-reduced-motion)
-  const canvas = document.getElementById('fxCanvas');
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (canvas && !reduce) {
-    const ctx = canvas.getContext('2d');
-    let w = 0, h = 0, pts = [];
-    const resize = () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-      const n = Math.min(48, Math.max(18, Math.floor((w * h) / 36000)));
-      pts = Array.from({ length: n }, (_, i) => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28,
-        c: i % 3 === 0 ? '168,85,247' : '0,245,212'
-      }));
-    };
-    const tick = () => {
-      ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < pts.length; i++) {
-        const a = pts[i];
-        a.x += a.vx; a.y += a.vy;
-        if (a.x < 0 || a.x > w) a.vx *= -1;
-        if (a.y < 0 || a.y > h) a.vy *= -1;
-        ctx.fillStyle = `rgba(${a.c},0.55)`;
-        ctx.beginPath(); ctx.arc(a.x, a.y, 1.5, 0, Math.PI * 2); ctx.fill();
-        for (let j = i + 1; j < pts.length; j++) {
-          const b = pts[j];
-          const dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
-          if (d < 22000) {
-            ctx.strokeStyle = `rgba(0,245,212,${0.12 * (1 - d / 22000)})`;
-            ctx.lineWidth = 0.8;
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(tick);
-    };
-    resize();
-    window.addEventListener('resize', resize);
-    requestAnimationFrame(tick);
+  // ---------------- Interactive MT5 Candlestick + Equity Canvas ----------------
+  const canvas = document.getElementById('mtChart');
+  const hud = document.getElementById('chartHud');
+  const ctx = canvas.getContext('2d');
+  let mode = 'candle'; // 'candle' | 'curve'
+  let hoverIdx = -1;
+
+  // Deterministic pseudo-random XAUUSD-like H4 candles (48 bars)
+  const bars = [];
+  let px = 2620.0;
+  let seed = 42;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  for (let i = 0; i < 48; i++) {
+    const wave = Math.sin(i * 0.24) * 3.4 + (i > 22 ? 1.4 : -0.4);
+    const chg = (rnd() - 0.48) * 14 + wave;
+    const o = px;
+    const c = +(o + chg).toFixed(2);
+    const h = +(Math.max(o, c) + rnd() * 7 + 1.5).toFixed(2);
+    const l = +(Math.min(o, c) - rnd() * 7 - 1.5).toFixed(2);
+    const sig = (i === 9 || i === 25 || i === 38) ? 'BUY' : (i === 17 || i === 33) ? 'SELL' : '';
+    bars.push({ i, o: +o.toFixed(2), h, l, c, sig });
+    px = c;
   }
 
-  const ZH = {
-    nav_ai: 'AI 工程方法', nav_cases: '实战案例', nav_sys: '核心系统', nav_tl: '演进轨迹', btn_print: '打印 / PDF',
-    status: '节点 SEPTOFF21 在线 · 独立系统架构师 · 减熵协议运行中',
-    hero_1: '不是传统手写码农 —', hero_2: '用深度 AI 工程打造可自我验证的系统',
-    hero_sub: '深究 AI 如何构建、如何出错、以及如何被机械化管住。独立全栈打造 24/7 MT5 策略工厂、Tick 级回测引擎与多 Agent 操作系统——以职责分离和反过拟合纪律为核心壁垒。',
-    quote: '「如果宇宙是一场实验，AI 是用来维持实验精准度的设备（减熵），而抽象的人类才是那个不断往试管里加未知试剂、试图炸掉实验室的疯狂科学家（增熵）。」',
-    cta_doc: 'AI 工程规范仓 ↗', cta_bench: 'Quant 零假设工具 ↗',
-    kpi_1: '自研与镜像代码库，横跨量化研究、MQL5 与 AI 基础设施',
-    kpi_2: '真实 XAUUSD Tick 级回测验证，账目盈亏对账误差 0.00',
-    kpi_3: '278 个 MQL5 EA 字典化归档与 16 条严格风控规则审计',
-    kpi_4: 'DM-MT 13 道逐笔闸门（S0–S10）+ 随机进场对照组检验',
-    ey_ai: '深度 AI 工程', h_ai: '我如何驾驭 AI，同时防止被 AI 欺骗',
-    desc_ai: '浅层用 AI 是“能跑就行”；深究 AI 是设计一套结构，让 AI 绝不能自己给自己打分、绝不泄露密钥、也绝不能编造通过结论。',
-    pp1_t: '先立死规矩', pp1_p: '在看任何结果前先写死问题、过关线与五档真实成本。',
-    pp2_t: '声明式 DSL', pp2_p: '策略全部由 JSON/DSL 解析运行，绝不直接执行模型生成的裸代码。',
-    pp3_t: 'Agent 协同构建', pp3_p: '由 Claude / Gemini 按边界实现功能并自动补齐单元测试。',
-    pp4_t: '机械化门禁', pp4_p: 'Pre-commit 钩子硬性拦截密钥泄漏、手改报告与未通过测试。',
-    pp5_t: '独立会话审判', pp5_p: '另起干净上下文的审查 Agent，只看 diff、日志与对照组证据。',
-    ey_cases: '验证实录', h_cases: '用工程纪律打脸假象的真实案例',
-    ct1: '01 · 亲手抓出自己的前视泄漏', ct2: '02 · 34/34 三方指标对齐', ct3: '03 · 拆穿 91% 胜率黑盒运气',
-    c1_h: '审计 ORB 策略时主动推翻自己原本好看的回测结论',
-    c1_p: '当一条开盘区间突破回测表现异常丝滑时，我没有急着上线，而是跑因果不变性审计（扰动未来 K 线看历史信号是否变动），当场抓出跨根对齐导致的前视泄漏。',
-    c1_b: '机械化沉淀', c1_m: '将未来扰动金丝雀检查固化为研究前必过门槛，并开源复现在 quant-null-bench 中。',
-    c2_h: '4H PSAR 跨 TA-Lib、MQL5 源码与手算 34/34 全对齐',
-    c2_p: '不同指标库在 PSAR 初始点与翻转边缘的细微差异会悄悄污染整个回测。我用 TA-Lib、移植的 MT5 源码和逐根手算对照 34 项指标，直到三方误差完全归零。',
-    c2_b: '验证结果', c2_m: '34 项验证全部一致，并配套做出双语交互式 TP/RR 研究看板。',
-    c3_h: '逆向商业黑盒 EA：拆穿“91% 胜率”只是 +1.6σ 普通运气',
-    c3_p: '将第三方黑盒 EA 逆向还原为清晰规则，并用随机进场替身做同参数对照，证明所谓 91% 胜率来自宽止损窄止盈（+1.6σ 常态波动），根本没有进场优势。',
-    c3_b: '核心原则', c3_m: 'DM-MT 每批策略必须与随机进场对照组比较；没打赢运气就照实公开说明。',
-    ey_sys: '公开与自有系统', h_sys: '代表架构与开源工具链',
-    f_all: '全部', f_pub: 'GitHub 已开源', f_quant: '量化与 MT5', f_ai: 'AI Agent 基建',
-    s_aidoc: '开源工程规范与零依赖 pre-commit 守卫，落地“写代码的绝不自己批作业”职责分离、20 项证据优先审计清单与密钥防泄漏门禁。',
-    s_null: '可运行 Python 策略体检工具库：随机进场零假设 p 值检验、未来扰动前视泄漏金丝雀测试、以及 SHA-256 一次性样本外锁。',
-    s_dmmt: '面向外汇、黄金、白银与股指 33 个品种的 24/7 策略工厂：23 种基础事件 + DSL 因子投票、13 道闸门、4 户 MT5 模拟前向、每周复盘与零泄露 Neon 展示版。',
-    s_algolab: '自研 Tick 回测实验室（1.147 亿 XAUUSD Tick、0 误差对账、43 基因注册表），配合 278 个 EA 字典库、16 条硬规则与 65 条人机审计标准。',
-    s_pa: '个人 AI 操作系统：打通 Obsidian 知识图谱（395 条路径字典、60+ 项目卡）、启动审计钩子、每日简报与自动 GitHub 灾备。',
-    s_sysai: '纯本地 JARVIS 风格透明桌面 HUD（Gemma 4 + Ollama + Electron 语音交互），结合多模型能力探针与 Playwright 自动化情报管线。',
-    ey_tl: '演进轨迹', h_tl: '技术进化时间线（2025.08 → 2026.12）',
-    t1_t: 'DM-MT 策略工厂、因子生态与开源工具发布',
-    t1_p: '交付声明式 JSON/DSL 策略工厂、13 道闸门、随机对照、4 户 MT5 前向、Neon 展示页，并正式开源 ai-engineering-doctrine 与 quant-null-bench。',
-    t2_t: '自研回测引擎、前视泄漏审计与 EA 工程规范',
-    t2_p: '打造 DM-AlgoLab（1.147 亿 Tick），完成 4H PSAR 34/34 对齐，在 ORB 审计中抓出自身泄漏，拆解黑盒 EA 并制定 EA-AI-Dev-Standard v3。',
-    t3_t: 'AI Agent 操作系统与多市场执行链路',
-    t3_p: '建立 DmClaudePA 知识与自动化中枢（63 天 1000+ 提交）、moomoo 美股动量系统、黄金信号流水线与本地 System-AI HUD。',
-    t4_t: '全栈 Web 与 AI 原生工程转型',
-    t4_p: '交付 TypeScript/React/Node/Laravel 交易 CRM 与自动化消息/采集工具，随后全面转向深度 AI 指挥型系统研发。'
-  };
-  const EN = {};
-  document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.textContent; });
-  let lang = 'en';
-  document.getElementById('langBtn').addEventListener('click', () => {
-    lang = lang === 'en' ? 'zh' : 'en';
-    const dict = lang === 'zh' ? ZH : EN;
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const k = el.dataset.i18n;
-      if (dict[k]) el.textContent = dict[k];
-    });
+  // Simulated curve comparison: Strategy vs Random Stand-ins (demo only)
+  const curveStrat = [0], curveNull = [0], curveNullHi = [0], curveNullLo = [0];
+  for (let i = 1; i < 48; i++) {
+    curveStrat.push(+(curveStrat[i - 1] + (rnd() - 0.42) * 1.4).toFixed(2));
+    const n = +(curveNull[i - 1] + (rnd() - 0.52) * 1.1).toFixed(2);
+    curveNull.push(n);
+    curveNullHi.push(+(n + 1.8 + i * 0.08).toFixed(2));
+    curveNullLo.push(+(n - 1.8 - i * 0.08).toFixed(2));
+  }
+
+  function draw() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const w = Math.max(300, rect.width);
+    const h = Math.max(200, rect.height);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    // Subtle trading terminal grid
+    ctx.strokeStyle = 'rgba(30, 41, 59, 0.75)';
+    ctx.lineWidth = 1;
+    for (let gx = 40; gx < w; gx += 75) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+    for (let gy = 30; gy < h; gy += 48) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+    const padL = 16, padR = 56, padT = 36, padB = 22;
+    const cw = w - padL - padR, ch = h - padT - padB;
+
+    if (mode === 'candle') {
+      const lows = bars.map(b => b.l), highs = bars.map(b => b.h);
+      const minP = Math.min(...lows) - 4, maxP = Math.max(...highs) + 4;
+      const yOf = (v) => padT + ((maxP - v) / (maxP - minP)) * ch;
+      const step = cw / bars.length;
+      const bodyW = Math.max(3, step * 0.62);
+
+      // Right price axis ticks
+      ctx.fillStyle = '#64748b'; ctx.font = '10.5px monospace'; ctx.textAlign = 'left';
+      for (let k = 0; k <= 4; k++) {
+        const pv = minP + ((maxP - minP) * k) / 4;
+        const yy = yOf(pv);
+        ctx.fillText(pv.toFixed(0), w - padR + 6, yy + 3);
+      }
+
+      // Moving PSAR-like dots & candles
+      bars.forEach((b, idx) => {
+        const cx = padL + (idx + 0.5) * step;
+        const bull = b.c >= b.o;
+        const col = bull ? '#26a69a' : '#ef5350';
+        ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(cx, yOf(b.h)); ctx.lineTo(cx, yOf(b.l)); ctx.stroke();
+        const top = yOf(Math.max(b.o, b.c)), bot = yOf(Math.min(b.o, b.c));
+        ctx.fillRect(cx - bodyW / 2, top, bodyW, Math.max(1.5, bot - top));
+
+        // Subtle trailing dot
+        const dotY = bull ? yOf(b.l - 3.5) : yOf(b.h + 3.5);
+        ctx.fillStyle = bull ? 'rgba(56,189,248,0.85)' : 'rgba(245,158,11,0.85)';
+        ctx.beginPath(); ctx.arc(cx, dotY, 1.8, 0, Math.PI * 2); ctx.fill();
+
+        if (b.sig) {
+          ctx.fillStyle = b.sig === 'BUY' ? '#26a69a' : '#ef5350';
+          ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(b.sig === 'BUY' ? '▲' : '▼', cx, b.sig === 'BUY' ? yOf(b.l - 9) : yOf(b.h + 11));
+        }
+      });
+
+      if (hoverIdx >= 0 && hoverIdx < bars.length) {
+        const b = bars[hoverIdx];
+        const cx = padL + (hoverIdx + 0.5) * step;
+        ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, h - padB); ctx.stroke();
+        ctx.setLineDash([]);
+        hud.innerHTML = `<b>BAR #${b.i + 1}</b> O:${b.o} H:${b.h} L:${b.l} C:${b.c}` + (b.sig ? ` · <b style="color:${b.sig==='BUY'?'#26a69a':'#ef5350'}">${b.sig}</b>` : '');
+      } else {
+        const last = bars[bars.length - 1];
+        hud.innerHTML = `<b>DEMO XAUUSD H4</b> C:${last.c} · ${curLang === 'zh' ? '移动鼠标查看每根 K 线' : 'Hover bars to inspect OHLC'}`;
+      }
+    } else {
+      // Equity vs Random Null Control Band
+      const allV = curveStrat.concat(curveNullHi, curveNullLo);
+      const minV = Math.min(...allV) - 1, maxV = Math.max(...allV) + 1;
+      const yOf = (v) => padT + ((maxV - v) / (maxV - minV)) * ch;
+      const step = cw / (bars.length - 1);
+
+      // Zero line
+      ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(padL, yOf(0)); ctx.lineTo(w - padR, yOf(0)); ctx.stroke(); ctx.setLineDash([]);
+
+      // Shaded Null Band (luck zone)
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.beginPath();
+      curveNullHi.forEach((v, i) => { const x = padL + i * step; i === 0 ? ctx.moveTo(x, yOf(v)) : ctx.lineTo(x, yOf(v)); });
+      for (let i = curveNullLo.length - 1; i >= 0; i--) ctx.lineTo(padL + i * step, yOf(curveNullLo[i]));
+      ctx.closePath(); ctx.fill();
+
+      // Null mean line
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      curveNull.forEach((v, i) => { const x = padL + i * step; i === 0 ? ctx.moveTo(x, yOf(v)) : ctx.lineTo(x, yOf(v)); });
+      ctx.stroke();
+
+      // Strategy curve
+      ctx.strokeStyle = '#26a69a'; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      curveStrat.forEach((v, i) => { const x = padL + i * step; i === 0 ? ctx.moveTo(x, yOf(v)) : ctx.lineTo(x, yOf(v)); });
+      ctx.stroke();
+
+      ctx.fillStyle = '#64748b'; ctx.font = '10.5px monospace'; ctx.textAlign = 'left';
+      [maxV, 0, minV].forEach(v => ctx.fillText((v >= 0 ? '+' : '') + v.toFixed(1) + 'R', w - padR + 5, yOf(v) + 3));
+
+      hud.innerHTML = curLang === 'zh'
+        ? `<b style="color:#26a69a">绿线: 测试策略</b> · <b style="color:#94a3b8">灰带: 随机瞎蒙区间</b>（只有明显走出灰带才算真优势）`
+        : `<b style="color:#26a69a">Green: Candidate</b> · <b style="color:#94a3b8">Grey Band: Random-Entry Luck</b>`;
+    }
+  }
+
+  canvas.addEventListener('mousemove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    const x = e.clientX - r.left - 16;
+    const cw = r.width - 72;
+    hoverIdx = Math.max(0, Math.min(bars.length - 1, Math.floor((x / cw) * bars.length)));
+    draw();
+  });
+  canvas.addEventListener('mouseleave', () => { hoverIdx = -1; draw(); });
+  document.getElementById('mCandle').addEventListener('click', (e) => {
+    mode = 'candle';
+    e.target.classList.add('on'); document.getElementById('mCurve').classList.remove('on'); draw();
+  });
+  document.getElementById('mCurve').addEventListener('click', (e) => {
+    mode = 'curve';
+    e.target.classList.add('on'); document.getElementById('mCandle').classList.remove('on'); draw();
   });
 
-  // Case study tabs
+  // ---------------- Bilingual Switcher (Natural 中文 & English) ----------------
+  const EN = {
+    nav_ai: 'How I Use AI', nav_cases: 'Real Audits', nav_sys: 'Systems', nav_tl: 'Timeline', btn_pdf: 'Export PDF',
+    tp_status: 'PERSONAL LAB ONLINE',
+    chart_title: 'Quant Terminal Demo · Structure Preview Only',
+    m_candle: 'Candles + Signals', m_curve: 'Strategy vs Random Luck',
+    hero_h1: 'Not a Traditional Coder — I Go Deep on <span class="hi">AI Systems</span> &amp; <span class="au">Anti-Illusion Quant</span>',
+    hero_lead: 'I am DM (Septoff21), an independent systems builder. Every day I direct AI to build MT5 strategy factories, tick-level backtesters, and automation pipelines—but I never blindly trust AI or smooth curves. Every system must survive real-cost checks and random-entry comparisons.',
+    cta_doc: 'AI Guardrails Repo ↗', cta_bench: 'Quant Null Bench ↗',
+    mw_title: 'System Watch · Market Watch',
+    mw1: 'MT5 automated strategy factory & judging', mw2: 'Self-built tick-level backtest engine',
+    mw3: '278 MQL5 EAs & 16 audit rules', mw4: 'Personal AI memory, briefs & auto backup', mw5: 'Offline desktop voice AI HUD',
+    quote: '"If the universe is an experiment, AI is the device built to preserve precision (negative entropy), while humans keep pouring unknown reagents into the flask."',
+    h_ai: 'How I Work with AI (Deep Practice, Zero Blind Trust)',
+    sub_ai: 'Whoever wrote the code never marks its own homework',
+    s1_t: 'Lock Rules First', s1_p: 'Costs, stop rules, and pass bars are fixed before viewing any data—no moving goalposts.',
+    s2_t: 'Never Run Raw AI Code', s2_p: 'Strategies are declarative JSON recipes parsed by fixed engine logic, never raw generated code.',
+    s3_t: 'Scoped AI Building', s3_p: 'Break big systems into clear steps; AI implements scoped edits alongside unit tests.',
+    s4_t: 'Pre-Commit Gatekeeper', s4_p: 'Automated git hooks block leaked keys, dummy placeholders, and failing tests.',
+    s5_t: 'Separate AI Reviewer', s5_p: 'A fresh AI session inspects diffs and raw logs independently to catch silent mistakes.',
+    h_cases: 'Real Audits Where Rigor Beat Hype',
+    sub_cases: 'Never trust a pretty curve before checking for leaks or pure luck',
+    ct1: '01 · Caught My Own Look-Ahead Leak', ct2: '02 · 34/34 Indicator Triangulation', ct3: '03 · Debunked "91% Win Rate" EA',
+    c1_h: 'Overturned My Own Smooth ORB Backtest',
+    c1_p: 'When an Opening Range Breakout test looked too good, I perturbed future bars to test causality—and caught an index bug peeking at the next candle before risking real capital.',
+    c1_b: 'PERMANENT RULE', c1_m: 'Every signal must pass shifted-bar causal checks (openly demonstrated in quant-null-bench).',
+    c2_h: '4H PSAR Matched 34/34 Across Python, MT5 & Hand Math',
+    c2_p: 'Tiny indicator differences silently break backtests. I cross-checked 34 checkpoints across TA-Lib, ported MQL5 logic, and step-by-step manual math until error hit zero.',
+    c2_b: 'RESULT', c2_m: '34/34 exact parity so backtest signals match live MT5 bar for bar.',
+    c3_h: 'Reverse-Engineered a "91% Win Rate" Black-Box EA',
+    c3_p: 'Decoded a commercial black-box EA and tested it against random-entry stand-ins: its 91% win rate came from wide stops and tiny targets (+1.6σ luck), not real entry alpha.',
+    c3_b: 'CORE PRINCIPLE', c3_m: 'Every DM-MT batch is tested against random entries; if luck explains it, we say so plainly.',
+    h_sys: 'Systems I Built From Scratch',
+    sub_sys: 'Public repos share generic tools only; core strategies & research remain private',
+    f_all: 'All', f_pub: 'Open on GitHub', f_quant: 'Quant & MT5', f_ai: 'AI Automation',
+    s_dmmt: '24/7 research factory across 33 FX, Gold, Silver & Index markets: declarative strategy assembly, 5 cost tiers, 13 gates, one-shot holdout lock, plus 4 MT5 demo forward runners.',
+    s_algolab: 'Custom tick-level backtest lab (114.7M real XAUUSD ticks, 0.00 P&L drift) paired with a 278-EA MQL5 catalogue and 16 strict validation rules.',
+    s_pa: 'Personal AI operating system connecting Obsidian notes, daily briefings, multi-machine backups, and automated startup checks.',
+    s_sysai: 'Offline transparent desktop voice assistant (Gemma 4 + Ollama + Electron) plus multi-LLM probing scripts.',
+    s_aidoc: 'Open engineering playbook & zero-dependency pre-commit guardrail enforcing separation of duties and secret/artifact checks.',
+    s_null: 'Runnable Python sanity-check toolkit: random-entry luck tests, look-ahead canary checks, and SHA-256 one-shot holdout lock.',
+    h_tl: 'Build Timeline',
+    t1_t: 'DM-MT Strategy Factory & Open Tooling', t1_p: 'Shipped 33-market factory, 13 gates, 4 demo runners, weekly trade review, plus open-sourced AI Doctrine & Null Bench.',
+    t2_t: 'Tick Engine, Leak Audits & EA Standards', t2_p: 'Built DM-AlgoLab (114.7M ticks), caught ORB leak, verified 4H PSAR 34/34, and wrote MQL5 AI audit rules.',
+    t3_t: 'AI Agent OS & Multi-Market Pipelines', t3_p: 'Built DmClaudePA (1,000+ commits in 63 days), US-equity moomoo tracking, Gold signals, and local HUD.',
+    t4_t: 'Full-Stack Web → Deep AI Engineering', t4_p: 'Shipped TypeScript/React/Laravel tools before going all-in on AI-directed systems architecture.',
+    priv: '🔒 Note: Public pages and repos show only engineering methods and generic tools. Proprietary strategy rules, factor formulas, and live setups remain strictly private.'
+  };
+  const ZH = {};
+  document.querySelectorAll('[data-i18n]').forEach(el => { ZH[el.dataset.i18n] = el.innerHTML; });
+
+  let curLang = 'zh';
+  function setLang(l) {
+    curLang = l;
+    try { localStorage.setItem('dm.profile.lang', l); } catch (e) {}
+    document.getElementById('btnZh').classList.toggle('on', l === 'zh');
+    document.getElementById('btnEn').classList.toggle('on', l === 'en');
+    const dict = l === 'en' ? EN : ZH;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (dict[k]) el.innerHTML = dict[k];
+    });
+    draw();
+  }
+  document.getElementById('btnZh').addEventListener('click', () => setLang('zh'));
+  document.getElementById('btnEn').addEventListener('click', () => setLang('en'));
+
+  // Case tabs & system filter
   document.querySelectorAll('.case-tab').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.case-tab').forEach(x => x.classList.remove('on'));
       document.querySelectorAll('.case-pane').forEach(x => x.classList.remove('on'));
       btn.classList.add('on');
-      const pane = document.getElementById('case-' + btn.dataset.case);
-      if (pane) pane.classList.add('on');
+      document.getElementById('case-' + btn.dataset.case).classList.add('on');
     });
   });
-
-  // Systems filter
-  document.querySelectorAll('.tab').forEach(t => {
+  document.querySelectorAll('.ftab').forEach(t => {
     t.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+      document.querySelectorAll('.ftab').forEach(x => x.classList.remove('on'));
       t.classList.add('on');
       const f = t.dataset.filter;
       document.querySelectorAll('#sysGrid .card').forEach(c => {
@@ -657,6 +771,11 @@
       });
     });
   });
+
+  window.addEventListener('resize', draw);
+  const saved = (() => { try { return localStorage.getItem('dm.profile.lang'); } catch (e) { return null; } })();
+  const initLang = saved || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+  setLang(initLang);
 })();
 </script>
 </body>
